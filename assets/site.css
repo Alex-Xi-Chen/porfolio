@@ -217,6 +217,7 @@
   --measure: 33em;           /* about 70 characters of Schola */
   --measure-lead: 34em;      /* the larger intro and lead type: about 66 */
   --screen-w: 46rem;         /* every screen laid on the paper ends on one edge */
+  --screen-w-small: 30rem;   /* a secondary screen: homepage entries, York documents */
 }
 
 
@@ -421,7 +422,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 4.5 Screens laid on the paper: screenshots and the UI examples, white with
    a faint edge. Every screen is at most --screen-w wide, so their right
-   edges line up. */
+   edges line up. A secondary screen, there to show that a document exists
+   while a transcript carries its text, is --screen-w-small wide. */
 .screen, .shot-link, .course-demo, .entry-shot img {
   background: var(--screen);
   border: 1px solid var(--screen-edge);
@@ -438,6 +440,12 @@ a:hover { text-decoration-thickness: 2px; }
   cursor: zoom-in;
 }
 .shot-link img { width: 100%; }
+/* a screen that leads to another part of the page, not to a larger image */
+.shot-link[href^="#"] { cursor: pointer; }
+.shot-small .shot-link {
+  max-width: var(--screen-w-small);
+  padding: clamp(.375rem, .8vw, .625rem);   /* the homepage entries' mat */
+}
 /* Screenshots that bring their own rounded frame get no mat. Their white
    corners are clipped to that frame, whose radius is 1.33% of the width. */
 .shot-framed .shot-link {
@@ -470,12 +478,15 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 4.6 Disclosures, and the samples revealed only after the visitor acts.
    Red appears inside a revealed sample, never above or beside the task. */
+/* The chevron sits on the first line, so a summary that wraps still reads as
+   one control; the padding keeps a one-line summary centred in its target. */
 .disclosure > summary {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: .6em;
   width: fit-content;
   min-height: var(--target);
+  padding-block: max(0px, (var(--target) - 1.3em) / 2);
   list-style: none;
   font: 600 1rem/1.3 var(--sans);
 }
@@ -649,8 +660,10 @@ a:hover { text-decoration-thickness: 2px; }
 .entry-title a:hover { text-decoration-color: currentColor; }
 .entry .facts { grid-row: 2; margin-top: 1rem; }   /* clear of the title's focus ring */
 .entry-body { grid-row: 3; margin-top: var(--s1); }
+/* York: the note on the homepage specimen closes the entry, after its picture */
 .entry-aside {
-  margin-top: .5rem;
+  grid-row: 5;
+  margin-top: var(--s1);
   color: var(--ink-soft);
   font-style: italic;
 }
@@ -671,13 +684,13 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .entry-shot img {
   width: 100%;
-  max-width: 30rem;
+  max-width: var(--screen-w-small);
   padding: clamp(.375rem, .8vw, .625rem);   /* the same white mat as the case-study screens */
 }
 /* York: the journey map opens that step of the case study */
 .entry-shot a {
   display: block;
-  max-width: 30rem;
+  max-width: var(--screen-w-small);
 }
 .entry-shot figcaption { margin-top: .5rem; }
 
@@ -821,9 +834,11 @@ a:hover { text-decoration-thickness: 2px; }
 /* 6.4 York: the course project. Its four deliverables are a real sequence,
    numbered like the walkthrough: the number hangs left of the title on
    phones and sits in the margin from 55em. Each document is a screen on the
-   paper with its date and links beside it and a transcript under it. The
-   canvas's 30-minute plan is set as a timed list; its minutes stand where
-   the numbers of the other sequences stand. */
+   paper with its date and links beside it and a transcript under it; the
+   journey map, which carries the case study's question, is the one full-size
+   screen. The canvas's 30-minute plan is set as a timed list: on phones the
+   minutes head each item, from 37.5em they hang left of it, and from 55em
+   they stand in the margin, where the other sequences' numbers stand. */
 .project-intro { margin-top: var(--s1); }
 .deliverables, .deliverable, .plan, .plan > li {
   grid-column: 1 / -1;
@@ -848,28 +863,30 @@ a:hover { text-decoration-thickness: 2px; }
 .deliverable > p { margin-top: var(--s1); }
 .deliverable .shot { margin-top: var(--s2); }
 .transcript { margin-top: var(--s1); }
-.plan-title {
-  margin-top: var(--s2);
-  font: 600 1rem/1.4 var(--sans);   /* a label, set apart from the bold activity names under it */
-}
-.plan { margin-top: .5rem; }
+.plan { margin-top: var(--s1); }
 .plan > li {
-  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start time-start] 3.5rem [time-end text-start] minmax(0, 1fr) [text-end main-end];
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start time-start text-start] minmax(0, 1fr) [time-end text-end main-end];
   align-items: baseline;
 }
 .plan > li + li { margin-top: .75rem; }
+/* no nowrap: with wider letter and word spacing the minutes wrap in their
+   column rather than run into the activity's name */
 .plan-time {
   grid-column: time;
   grid-row: 1;
   font: 600 var(--small)/1.4 var(--sans);
-  white-space: nowrap;
 }
-.plan strong { grid-column: text; grid-row: 1; }
-.plan strong + span { grid-column: text; grid-row: 2; max-width: var(--measure); }
+.plan strong { grid-column: text; grid-row: 2; }
+.plan strong + span { grid-column: text; grid-row: 3; max-width: var(--measure); }
 
-/* Transcripts: the documents' own headings and lists, in the page's type */
+/* Transcripts: the documents' own headings and lists, in the page's type.
+   The text lines up with the summary's words, and a feint rule falls from
+   the open chevron, so a long transcript stays apart from the page's own
+   headings. */
 .transcript-body {
-  padding-block: .25rem .5rem;
+  margin-left: .2rem;
+  padding: .25rem 0 .5rem calc(.85rem - 1px);
+  border-left: 1px solid var(--feint);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -1029,6 +1046,12 @@ a:hover { text-decoration-thickness: 2px; }
     align-items: baseline;
   }
   .rows dd { margin-top: 0; }
+  /* York's 30-minute plan: the minutes hang left of each activity */
+  .plan > li {
+    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start time-start] 3.5rem [time-end text-start] minmax(0, 1fr) [text-end main-end];
+  }
+  .plan strong { grid-row: 1; }
+  .plan strong + span { grid-row: 2; }
 
   /* With JavaScript on (the York page's <head> sets .js, and data-step from
      the address), the first paint already matches the tabs, so a late script
@@ -1146,6 +1169,7 @@ a:hover { text-decoration-thickness: 2px; }
     margin-top: -.2rem;
     text-align: right;
   }
+  .entry-aside { grid-row: 4; }
 
   /* home: about */
   .about-grid {
@@ -1340,8 +1364,14 @@ a:hover { text-decoration-thickness: 2px; }
   .course-demo .demo-panel[hidden] { display: grid !important; }
   .course-demo .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
   h2, h3, h4, summary { break-after: avoid; }
-  figure, .entry, .prompts, .seq > li, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
+  figure, .entry, .prompts, .seq > li, .plan > li, .rows > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
   .footer-base { padding-top: var(--s2); }
+  /* Chromium can print a row over the one before it when a page breaks
+     inside grids nested this deep, so the York project's lists print as
+     blocks. Their text keeps the main column's edge; the plan's items and
+     the screens span the sheet as before, so the margin stays the margin. */
+  .deliverables, .deliverable, .plan { display: block; }
+  .deliverable > :not(.plan, .shot) { margin-left: calc(var(--margin-w) + var(--axis-gap)); }
 }
 /* closed <details> print open (Chromium; portfolio.js opens them elsewhere),
    except the York transcripts: they repeat the documents shown above them,
