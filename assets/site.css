@@ -193,7 +193,7 @@
   --h3: 1.3125rem;
   --num: 1.3125rem;          /* question numbers of the real sequences */
   --S-max: 1.75rem;          /* hero specimen */
-  --cap: 1.0625rem;          /* hero: the line explaining the correction */
+  --cap: 1.1875rem;          /* hero: the line explaining the correction */
 
   /* Spacing: one .75rem step and its multiples */
   --s1: .75rem;
@@ -627,8 +627,10 @@ a:hover { text-decoration-thickness: 2px; }
   position: relative;
   top: calc(var(--k) * (var(--S) - 1em));
   max-width: none;
+  font-family: var(--serif);   /* Sandy's voice, like the intro below */
   font-size: var(--cap);
   line-height: var(--P);
+  color: var(--ink);
 }
 /* phones: greedy breaks keep "the reading list" together; balance from 37.5em */
 .rw-after { grid-row: 4; text-wrap: pretty; }
@@ -998,7 +1000,7 @@ a:hover { text-decoration-thickness: 2px; }
     --S-max: 1.625rem;
     --h1: 1.375rem;
     --h1-case: 1.75rem;
-    --cap: 1rem;
+    --cap: 1.0625rem;
   }
   .pen-note { font-size: 1rem; }
 }
@@ -1017,7 +1019,7 @@ a:hover { text-decoration-thickness: 2px; }
     --h2: 1.875rem;
     --h3: 1.4375rem;
     --S-max: 2.25rem;
-    --cap: 1.125rem;
+    --cap: 1.3125rem;
     --section: var(--s6);
   }
   .nav-wide {
@@ -1075,7 +1077,7 @@ a:hover { text-decoration-thickness: 2px; }
     --gap-l: 1.0625rem;
     --axis-gap: 2.25rem;
     --S-max: 3.25rem;
-    --cap: 1.1875rem;
+    --cap: 1.125rem;
     --h1: 1.875rem;
     --h1-case: 2.5rem;
     --h2: 2rem;
@@ -1117,7 +1119,7 @@ a:hover { text-decoration-thickness: 2px; }
   .hero-grid::before { grid-row: 1 / 5; }
   .rewrite { grid-row: 2 / 5; }
   .rw-before { margin-top: 0; }
-  /* Until 73em the explanation wraps. Its two lines sit half a pitch apart at
+  /* Until 82em the explanation wraps. Its two lines sit half a pitch apart at
      the foot of two ruled rows, the last on the rule above the rewrite, so
      they read as one note introducing it; a blank rule separates them from
      the struck line. (Half-pitch lines: shift by k(S - 1em) minus P/4.) */
@@ -1276,15 +1278,16 @@ a:hover { text-decoration-thickness: 2px; }
     --gap-l: 1.25rem;
     --axis-gap: 3rem;
     --S-max: 3.75rem;
+    --cap: 1.25rem;
     --h1: 2.125rem;
     --h1-case: 2.75rem;
     --section: var(--s7);
   }
 }
 
-/* 73em (1168px): the explanation fits on one line (it is 42.4em of its own
+/* 82em (1312px): the explanation fits on one line (it is 44.9em of its own
    size wide), so it takes one ruled row, on its rule like the writing. */
-@media (min-width: 73em) {
+@media (min-width: 82em) {
   .rw-caption {
     display: block;
     min-height: 0;
