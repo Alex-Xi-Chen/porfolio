@@ -13,11 +13,21 @@
   <meta property="og:image" content="https://sandycaodesigner.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sandy Cao, instructional designer. On a ruled exercise page, the course instruction “Engage with the course resources.” is struck through in red and rewritten as “Open the reading list and choose one example you’d like to discuss with a partner.”">
+  <meta property="og:image:alt" content="Sandy Cao, instructional designer. On a ruled exercise page, a sample course instruction, “Engage with the course resources.”, is struck through in red and rewritten as “Open the reading list and choose one example you’d like to discuss with a partner.”">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="preload" href="../assets/fonts/schola-web-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/schola-web-bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- With JavaScript on, the walkthrough is drawn as tabs from the first paint,
+       on the step named in the address. If portfolio.js never runs, the class
+       comes off and the steps stack. -->
+  <script>
+    document.documentElement.classList.add("js");
+    document.documentElement.dataset.step = location.hash.slice(1);
+    addEventListener("load", () => {
+      if (!document.querySelector("[data-course-demo][data-ready]")) document.documentElement.classList.remove("js");
+    });
+  </script>
   <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../assets/portfolio.js"></script>
 </head>
@@ -49,32 +59,20 @@
   </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main">
   <header class="sheet case-head" aria-labelledby="case-title">
-    <p class="back"><a href="../index.html#work">All work</a></p>
+    <p class="back"><a href="../index.html#work">All case studies</a></p>
     <h1 id="case-title" class="case-title">Finding the first course activity</h1>
-    <dl class="facts-list">
-      <div><dt>Organization</dt><dd>York University School of Continuing Studies</dd></div>
-      <div><dt>Role</dt><dd>Learning Experience Designer (Internship)</dd></div>
-      <div><dt>Dates</dt><dd><span class="nowrap">Sep 2026 – Apr 2027</span> (expected)</dd></div>
+    <dl class="facts">
+      <div><dt class="vh">Organization</dt><dd>York University School of Continuing Studies</dd></div>
+      <div><dt class="vh">Role</dt><dd>Learning Experience Designer (Internship)</dd></div>
+      <div><dt class="vh">Dates</dt><dd><span class="nowrap">Sep 2026 – Apr 2027</span> (expected)</dd></div>
     </dl>
     <p class="lead">At York University’s School of Continuing Studies, I look at what happens between opening a course and starting its first activity.</p>
   </header>
 
-  <section class="sheet section case-section" aria-labelledby="cue-title">
-    <h2 id="cue-title">Where do learners need a cue?</h2>
-    <div class="prose">
-      <p>A learner may find the right material and still be unsure what to do with it. I create personas and map the steps adult learners take to find a resource, understand the instructions, and begin. I use those maps to decide which steps to prototype.</p>
-      <ul>
-        <li>Map the path from course materials to the first activity.</li>
-        <li>Use learner personas to examine where someone may need guidance.</li>
-        <li>Build prototypes to explore wording, sequence, and navigation.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="sheet section case-section" id="walkthrough" aria-labelledby="walkthrough-title" tabindex="-1">
-    <h2 id="walkthrough-title">A <span class="nowrap">course-entry</span> walkthrough</h2>
+  <section class="sheet section case-section" id="walkthrough" aria-labelledby="walkthrough-title">
+    <h2 id="walkthrough-title">A sample <span class="nowrap">course-entry</span> walkthrough</h2>
     <p>I’ve included a short portfolio example so you can try the transition from a course home page to an activity.</p>
 
     <div class="course-demo" data-course-demo>
@@ -121,14 +119,26 @@
     </div>
   </section>
 
+  <section class="sheet section case-section" aria-labelledby="cue-title">
+    <h2 id="cue-title">Where do learners need a cue?</h2>
+    <div class="prose">
+      <p>A learner may find the right material and still be unsure what to do with it. I create personas and map the steps adult learners take to find a resource, understand the instructions, and begin. I use those maps to decide which steps to prototype.</p>
+      <ul>
+        <li>Map the path from course materials to the first activity.</li>
+        <li>Use learner personas to examine where someone may need guidance.</li>
+        <li>Build prototypes to explore wording, sequence, and navigation.</li>
+      </ul>
+    </div>
+  </section>
+
   <nav class="sheet section case-next" aria-label="Case studies">
     <p class="next-link"><a href="collaborative-learning.html">Next case study: Designing for peer learning</a></p>
-    <p class="back"><a href="../index.html#work">All work</a></p>
+    <p class="back"><a href="../index.html#work">All case studies</a></p>
   </nav>
 </main>
 
 <footer class="site-footer">
-  <section class="section" id="contact" aria-labelledby="contact-title" tabindex="-1">
+  <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="sheet">
       <h2 id="contact-title">A 15-minute virtual coffee</h2>
       <p class="contact-copy">I’d be happy to meet and talk about instructional design, UX, or EdTech.</p>

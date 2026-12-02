@@ -5,6 +5,12 @@ schola-web-regular.woff2, schola-web-bold.woff2, schola-web-italic.woff2
   Derived from TeX Gyre Schola 2.005 (B. Jackowski and J. M. Nowacki, GUST
   e-foundry), itself based on URW Century Schoolbook L. Subset to the Latin
   range and converted to WOFF2 with fontTools; the outlines are unchanged.
+  Only the OpenType features the site can use are kept (kern, liga, frac,
+  lnum, pnum, tnum); small caps, old-style figures and the stylistic sets
+  were dropped:
+    pyftsubset <font> --unicodes='*' --name-IDs='*' --name-legacy
+      --name-languages='*' --notdef-outline --flavor=woff2
+      --layout-features='kern,liga,clig,calt,ccmp,locl,lnum,pnum,tnum,frac'
   Renamed "Schola Web" because the GUST Font License asks that derived works
   carry new names.
   License: GUST-FONT-LICENSE.txt (an instance of the LaTeX Project Public

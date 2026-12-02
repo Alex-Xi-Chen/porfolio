@@ -13,10 +13,11 @@
   <meta property="og:image" content="https://sandycaodesigner.vercel.app/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Sandy Cao, instructional designer. On a ruled exercise page, the course instruction “Engage with the course resources.” is struck through in red and rewritten as “Open the reading list and choose one example you’d like to discuss with a partner.”">
+  <meta property="og:image:alt" content="Sandy Cao, instructional designer. On a ruled exercise page, a sample course instruction, “Engage with the course resources.”, is struck through in red and rewritten as “Open the reading list and choose one example you’d like to discuss with a partner.”">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/schola-web-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/schola-web-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schola-web-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="assets/portfolio.js"></script>
@@ -49,7 +50,7 @@
   </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="sheet hero-grid">
       <h1 id="hero-title" class="hero-title">Teaching shaped how I design.</h1>
@@ -57,8 +58,8 @@
       <figure class="rewrite">
         <p class="rw-before"><del><span class="vh">Original instruction: </span><span class="rw-strike">Engage with the course resources.</span></del></p>
         <p class="pen-note"><span class="vh">Margin note: </span><span class="pen-line">Which resources?</span> <span class="pen-line">Do what?</span></p>
-        <p class="rw-after"><ins><span class="vh">My rewrite: </span><span class="rw-ink">Open the reading list and choose one example you’d like to discuss with a&nbsp;partner.</span></ins></p>
-        <figcaption class="rw-caption">From my York University <span class="nowrap">course-entry</span> walkthrough, rewritten to name one action and where to take it.</figcaption>
+        <p class="rw-after"><ins><span class="vh">Sample rewrite: </span><span class="rw-ink">Open the reading list and choose one example you’d like to discuss with a&nbsp;partner.</span></ins></p>
+        <figcaption class="rw-caption">A sample instruction from my York case study, rewritten to name one action and where to take it.</figcaption>
       </figure>
 
       <div class="hero-intro">
@@ -68,22 +69,30 @@
     </div>
   </section>
 
-  <section class="section" id="work" aria-labelledby="work-title" tabindex="-1">
+  <section class="section" id="work" aria-labelledby="work-title">
     <div class="sheet">
       <h2 id="work-title" class="work-title">Three case studies</h2>
 
       <article class="entry" aria-labelledby="entry-york">
         <h3 id="entry-york" class="entry-title"><a href="work/course-navigation.html">Finding the first course activity</a></h3>
-        <p class="facts"><span class="facts-org">York University School of Continuing&nbsp;Studies</span> <span>Learning Experience Designer (internship)</span> <span><span class="nowrap">Sep 2026 – Apr 2027</span> (expected)</span></p>
+        <dl class="facts">
+          <div><dt class="vh">Organization</dt><dd>York University School of Continuing&nbsp;Studies</dd></div>
+          <div><dt class="vh">Role</dt><dd>Learning Experience Designer (Internship)</dd></div>
+          <div><dt class="vh">Dates</dt><dd><span class="nowrap">Sep 2026 – Apr 2027</span> (expected)</dd></div>
+        </dl>
         <div class="entry-body">
           <p>Learner personas, journey maps, and prototypes for adult learners in continuing education.</p>
-          <p class="entry-aside">The instruction rewritten at the top of this page comes from this walkthrough.</p>
+          <p class="entry-aside">The sample instruction rewritten at the top of this page comes from the walkthrough in this case study.</p>
         </div>
       </article>
 
       <article class="entry" aria-labelledby="entry-peer">
         <h3 id="entry-peer" class="entry-title"><a href="work/collaborative-learning.html">Designing for peer learning</a></h3>
-        <p class="facts"><span class="facts-org">Ontario Tech University</span> <span>Educational Studies student</span> <span>2025 – 2026</span></p>
+        <dl class="facts">
+          <div><dt class="vh">Organization</dt><dd>Ontario Tech University</dd></div>
+          <div><dt class="vh">Role</dt><dd>Educational Studies student</dd></div>
+          <div><dt class="vh">Dates</dt><dd>2025 – 2026</dd></div>
+        </dl>
         <div class="entry-body">
           <p>Online activities and accessible instructional materials that give learners a reason to work together.</p>
         </div>
@@ -96,23 +105,26 @@
 
       <article class="entry" aria-labelledby="entry-handoff">
         <h3 id="entry-handoff" class="entry-title"><a href="work/ux-design-handoff.html">From wireframe to handoff</a></h3>
-        <p class="facts"><span class="facts-org">TopBuilder</span> <span>UX/UI designer</span></p>
+        <dl class="facts">
+          <div><dt class="vh">Organization</dt><dd>TopBuilder</dd></div>
+          <div><dt class="vh">Role</dt><dd>UX/UI Designer</dd></div>
+        </dl>
         <div class="entry-body">
           <p>Figma wireframes, design feedback, and the decisions developers need at handoff.</p>
         </div>
         <figure class="entry-shot">
           <img src="assets/topbuilder/home-880.webp"
-               srcset="assets/topbuilder/home-880.webp 880w, assets/topbuilder/home.webp 2280w"
-               sizes="(min-width: 880px) 30rem, calc(100vw - 3rem)"
+               srcset="assets/topbuilder/home-560.webp 560w, assets/topbuilder/home-880.webp 880w, assets/topbuilder/home-1320.webp 1320w, assets/topbuilder/home.webp 2280w"
+               sizes="(min-width: 33rem) 30rem, calc(100vw - 3rem)"
                width="880" height="425" loading="lazy" decoding="async"
                alt="TopBuilder homepage with a cutaway house. Each room opens a matching project type.">
-          <figcaption class="marginal">The live homepage uses the house drawing as a project selector.</figcaption>
+          <figcaption class="marginal">TopBuilder’s live homepage uses the house drawing as a project selector.</figcaption>
         </figure>
       </article>
     </div>
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-title" tabindex="-1">
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="sheet about-grid">
       <h2 id="about-title">From teaching to instructional design</h2>
       <div class="about-story">
@@ -122,8 +134,8 @@
       </div>
       <figure class="portrait">
         <img src="assets/carriage-portrait-864.webp"
-             srcset="assets/carriage-portrait-432.webp 432w, assets/carriage-portrait-864.webp 864w, assets/carriage-portrait-1200.webp 1200w"
-             sizes="(min-width: 1280px) 17rem, (min-width: 880px) 20vw, 17rem"
+             srcset="assets/carriage-portrait-432.webp 432w, assets/carriage-portrait-576.webp 576w, assets/carriage-portrait-864.webp 864w, assets/carriage-portrait-1200.webp 1200w"
+             sizes="(min-width: 80em) 17rem, (min-width: 55em) 20vw, 17rem"
              width="864" height="1152" loading="lazy" decoding="async"
              alt="Sandy Cao, in round glasses, smiling from a bench in an open-air wooden carriage.">
       </figure>
@@ -142,7 +154,7 @@
 </main>
 
 <footer class="site-footer">
-  <section class="section" id="contact" aria-labelledby="contact-title" tabindex="-1">
+  <section class="section" id="contact" aria-labelledby="contact-title">
     <div class="sheet">
       <h2 id="contact-title">A 15-minute virtual coffee</h2>
       <p class="contact-copy">I’d be happy to meet and talk about instructional design, UX, or EdTech.</p>
