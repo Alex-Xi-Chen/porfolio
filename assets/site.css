@@ -193,6 +193,7 @@
   --h3: 1.3125rem;
   --num: 1.3125rem;          /* question numbers of the real sequences */
   --S-max: 1.75rem;          /* hero specimen */
+  --cap: 1.0625rem;          /* hero: the line explaining the correction */
 
   /* Spacing: one .75rem step and its multiples */
   --s1: .75rem;
@@ -531,7 +532,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 5.1 Hero: the ruled band. Every line inside it shares one pitch (--P); the
    rules are drawn at that pitch, 1px under the specimen's baselines.
-   Rows: title, struck line, margin note, rewrite, caption, intro. */
+   Rows: title, struck line, margin note (phones), the line explaining the
+   correction, rewrite, intro. The explanation sits between the struck line
+   and the rewrite, so the red strike is explained the moment it is seen. */
 .hero {
   container-type: inline-size;
   overflow-x: clip;
@@ -547,7 +550,7 @@ a:hover { text-decoration-thickness: 2px; }
 .hero-grid::before {
   content: "";
   grid-column: 1 / -1;
-  grid-row: 1 / 5;
+  grid-row: 1 / 6;
   margin-inline: -50cqi;
   background-image: repeating-linear-gradient(to bottom, var(--feint) 0 1px, transparent 1px var(--P));
   background-position: 0 round(nearest, calc(var(--base) + 1px), 1px);
@@ -598,13 +601,19 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: var(--P);
   color: var(--pen);
 }
-/* phones: greedy breaks keep "the reading list" together; balance from 37.5em */
-.rw-after { grid-row: 3; text-wrap: pretty; }
+/* The explanation: larger than margin text and in the reading path, every
+   line on a rule like the writing around it (line-height is the pitch, and
+   the same k shift puts each baseline on its rule). */
 .rw-caption {
-  grid-row: 4;
-  max-width: 30rem;
-  padding-top: var(--s1);
+  grid-row: 3;
+  position: relative;
+  top: calc(var(--k) * (var(--S) - 1em));
+  max-width: none;
+  font-size: var(--cap);
+  line-height: var(--P);
 }
+/* phones: greedy breaks keep "the reading list" together; balance from 37.5em */
+.rw-after { grid-row: 4; text-wrap: pretty; }
 .hero-intro {
   grid-row: 6;
   padding-top: var(--s2);
@@ -875,6 +884,7 @@ a:hover { text-decoration-thickness: 2px; }
     --S-max: 1.625rem;
     --h1: 1.375rem;
     --h1-case: 1.75rem;
+    --cap: 1rem;
   }
   .pen-note { font-size: 1rem; }
 }
@@ -893,6 +903,7 @@ a:hover { text-decoration-thickness: 2px; }
     --h2: 1.875rem;
     --h3: 1.4375rem;
     --S-max: 2.25rem;
+    --cap: 1.125rem;
     --section: var(--s6);
   }
   .nav-wide {
@@ -936,6 +947,7 @@ a:hover { text-decoration-thickness: 2px; }
     --gap-l: 1.0625rem;
     --axis-gap: 2.25rem;
     --S-max: 3.25rem;
+    --cap: 1.1875rem;
     --h1: 1.875rem;
     --h1-case: 2.5rem;
     --h2: 2rem;
@@ -973,34 +985,38 @@ a:hover { text-decoration-thickness: 2px; }
     --S: clamp(1.75rem, calc(var(--main) / 16.4), var(--S-max));
     padding-top: 2.5rem;
   }
-  .hero-grid::before { grid-row: 1 / 4; }
-  .rewrite { grid-row: 2 / 4; }
+  /* rows: title, struck line (note beside it), explanation, rewrite */
+  .hero-grid::before { grid-row: 1 / 5; }
+  .rewrite { grid-row: 2 / 5; }
   .rw-before { margin-top: 0; }
-  .rw-after { grid-row: 2; }
-  .pen-note, .rw-caption {
+  /* Until 73em the explanation wraps. Its two lines sit half a pitch apart at
+     the foot of two ruled rows, the last on the rule above the rewrite, so
+     they read as one note introducing it; a blank rule separates them from
+     the struck line. (Half-pitch lines: shift by k(S - 1em) minus P/4.) */
+  .rw-caption {
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: calc(2 * var(--P));
+    line-height: calc(var(--P) / 2);
+    top: calc(var(--k) * (var(--S) - 1em) - var(--P) / 4);
+  }
+  .rw-after { grid-row: 3; }
+  /* two short lines in the margin; the last one sits on the struck line's
+     rule: its baseline is 1.5 lines plus k down from the top of the note */
+  .pen-note {
+    --lh: 1.3;
     grid-column: margin;
+    grid-row: 1;
     align-self: start;
     text-align: right;
     top: 0;
-  }
-  /* two short lines; the last one sits on the struck line's rule: its
-     baseline is 1.5 lines plus k down from the top of the note */
-  .pen-note {
-    --lh: 1.3;
-    grid-row: 1;
     line-height: var(--lh);
     margin-top: calc(var(--base) - 1.5 * var(--lh) * 1em - var(--k) * 1em);
   }
   .pen-line { display: block; }
-  /* first line on the rule of the rewrite's first line: half a line plus k */
-  .rw-caption {
-    --lh: 1.45;
-    grid-row: 2;
-    padding-top: 0;
-    line-height: var(--lh);
-    margin-top: calc(var(--base) - .5 * var(--lh) * 1em - var(--k) * 1em);
-  }
-  .hero-intro { grid-row: 4; }
+  .hero-intro { grid-row: 5; }
 
   /* home: case studies */
   .entry { grid-template-rows: auto auto auto 1fr; }
@@ -1114,6 +1130,17 @@ a:hover { text-decoration-thickness: 2px; }
     --h1: 2.125rem;
     --h1-case: 2.75rem;
     --section: var(--s7);
+  }
+}
+
+/* 73em (1168px): the explanation fits on one line (it is 42.4em of its own
+   size wide), so it takes one ruled row, on its rule like the writing. */
+@media (min-width: 73em) {
+  .rw-caption {
+    display: block;
+    min-height: 0;
+    line-height: var(--P);
+    top: calc(var(--k) * (var(--S) - 1em));
   }
 }
 
