@@ -1,0 +1,5 @@
+Teaching notebook artwork
+
+The desk, notebook and wireframe photographs are illustrations generated with OpenAI ImageGen for Sandy Cao’s portfolio. Project descriptions are based on her professional and academic work. The interactive examples were prepared for this website.
+
+The interface uses Rubik and DM Sans under the SIL Open Font License and Phosphor icons under the MIT license. License text is included alongside the fonts and icons.
