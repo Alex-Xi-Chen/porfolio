@@ -323,7 +323,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 /* Children start in the main column. :where() keeps this default at zero
    specificity, so any component rule can move a child, whatever its order. */
-:where(.sheet, .shot, .rewrite, .entry, .entry-shot, .activity) > * { grid-column: main; }
+:where(.sheet, .shot, .rewrite, .entry, .entry-shot, .activity, .deliverables, .deliverable) > * { grid-column: main; }
 
 /* One spacing step at every section boundary */
 .section { padding-top: var(--section); }
@@ -450,6 +450,13 @@ a:hover { text-decoration-thickness: 2px; }
 .shot-cap { margin-top: .6rem; }
 .shot-cap > span { display: block; }
 .shot-cap a { color: var(--ink); }
+/* a document's links (full size, PDF): side by side under it on phones,
+   one under another in the margin from 55em */
+.shot-cap > .doc-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
 .ui-button {
   padding: calc(.55rem - 2px) calc(1rem - 2px);
   border: 2px solid transparent;   /* unseen, but drawn in forced colours */
@@ -667,6 +674,11 @@ a:hover { text-decoration-thickness: 2px; }
   max-width: 30rem;
   padding: clamp(.375rem, .8vw, .625rem);   /* the same white mat as the case-study screens */
 }
+/* York: the journey map opens that step of the case study */
+.entry-shot a {
+  display: block;
+  max-width: 30rem;
+}
 .entry-shot figcaption { margin-top: .5rem; }
 
 /* 5.3 About */
@@ -806,7 +818,92 @@ a:hover { text-decoration-thickness: 2px; }
 .sample-before { font-size: 1.125rem; color: var(--ink-soft); }
 .sample-after { margin-top: .2rem; font-size: 1.25rem; line-height: 1.45; }
 
-/* 6.4 Ontario Tech: a peer discussion activity, printed on the paper. Prompt
+/* 6.4 York: the course project. Its four deliverables are a real sequence,
+   numbered like the walkthrough: the number hangs left of the title on
+   phones and sits in the margin from 55em. Each document is a screen on the
+   paper with its date and links beside it and a transcript under it. The
+   canvas's 30-minute plan is set as a timed list; its minutes stand where
+   the numbers of the other sequences stand. */
+.project-intro { margin-top: var(--s1); }
+.deliverables, .deliverable, .plan, .plan > li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.deliverables { margin-top: var(--s4); }
+.deliverable + .deliverable { margin-top: var(--s5); }
+.step-title {
+  position: relative;
+  padding-left: 2rem;
+}
+/* Out of the flow, so the space after it collapses and the title keeps its
+   own edge; the title's size and leading, so the two share a baseline. */
+.step-title .q-no {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.deliverable > p { margin-top: var(--s1); }
+.deliverable .shot { margin-top: var(--s2); }
+.transcript { margin-top: var(--s1); }
+.plan-title {
+  margin-top: var(--s2);
+  font: 600 1rem/1.4 var(--sans);   /* a label, set apart from the bold activity names under it */
+}
+.plan { margin-top: .5rem; }
+.plan > li {
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start time-start] 3.5rem [time-end text-start] minmax(0, 1fr) [text-end main-end];
+  align-items: baseline;
+}
+.plan > li + li { margin-top: .75rem; }
+.plan-time {
+  grid-column: time;
+  grid-row: 1;
+  font: 600 var(--small)/1.4 var(--sans);
+  white-space: nowrap;
+}
+.plan strong { grid-column: text; grid-row: 1; }
+.plan strong + span { grid-column: text; grid-row: 2; max-width: var(--measure); }
+
+/* Transcripts: the documents' own headings and lists, in the page's type */
+.transcript-body {
+  padding-block: .25rem .5rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.transcript-body > * + * { margin-top: .6rem; }
+.transcript-body h4 {
+  margin-top: var(--s2);
+  font: 700 var(--body)/1.35 var(--serif);
+}
+.transcript-body > h4:first-child { margin-top: 0; }
+.transcript-body h5 {
+  margin: 1.1rem 0 0;   /* h5 is not in the base reset */
+  font: 600 var(--small)/1.4 var(--sans);
+}
+.transcript-body :is(h4, h5) + * { margin-top: .3rem; }
+.transcript-body ul { padding-left: 1.2em; list-style: disc; }
+.transcript-body ol { padding-left: 1.5em; list-style: decimal; }
+.transcript-body li { max-width: var(--measure); padding-left: .2em; }
+.transcript-body li + li { margin-top: .3rem; }
+.transcript-body li::marker { color: var(--ink-soft); }
+.transcript-body .pairs { padding-left: 0; list-style: none; }
+.transcript-body .pairs li { padding-left: 0; }
+.transcript-body .pairs li + li { margin-top: .1rem; }
+/* journey map: one block per step, its rows as label and text */
+.rows > div + div { margin-top: .6rem; }
+.rows dt { font: 600 var(--small)/1.4 var(--sans); }
+.rows dd { margin-top: .1rem; max-width: var(--measure); }
+.rows dd li + li { margin-top: .15rem; }
+.transcript-credit {
+  margin-top: var(--s2);
+  font: 400 var(--small)/1.45 var(--sans);
+  color: var(--ink-soft);
+}
+
+/* 6.5 Ontario Tech: a peer discussion activity, printed on the paper. Prompt
    A and Prompt B are two options to compare; nothing is marked until the
    visitor opens the sample reflection. */
 .activity {
@@ -832,7 +929,7 @@ a:hover { text-decoration-thickness: 2px; }
 .activity .sample-body > p + p { margin-top: .75rem; }
 .marked { font-size: 1.1875rem; }
 
-/* 6.5 TopBuilder: the homeowner journey, screenshots, the handoff example */
+/* 6.6 TopBuilder: the homeowner journey, screenshots, the handoff example */
 .stages { margin-top: var(--s2); }
 .stages > li {
   grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start desc-start] minmax(0, 1fr) [text-end name-end desc-end main-end];
@@ -867,7 +964,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .handoff-notes p { margin-top: .15rem; }
 
-/* 6.6 Next case study: a plain link naming where it goes */
+/* 6.7 Next case study: a plain link naming where it goes */
 .next-link { font: 400 var(--h3)/1.35 var(--serif); }
 .next-link a {
   display: inline-block;
@@ -924,6 +1021,14 @@ a:hover { text-decoration-thickness: 2px; }
     grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start] 8.5rem [name-end] var(--s1) [desc-start] minmax(0, 1fr) [desc-end text-end main-end];
   }
   .stages > li > span { grid-row: 1; }
+  /* journey map transcript: each row's label beside its text */
+  .rows > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: var(--s1);
+    align-items: baseline;
+  }
+  .rows dd { margin-top: 0; }
 
   /* With JavaScript on (the York page's <head> sets .js, and data-step from
      the address), the first paint already matches the tabs, so a late script
@@ -1104,6 +1209,26 @@ a:hover { text-decoration-thickness: 2px; }
   .panel-body { padding: 1.75rem 2rem 2rem; }
   .demo-tabs { padding-inline: 1.25rem; }
 
+  /* York course project: its facts beside the title and introduction, the
+     deliverables' numbers and the plan's minutes in the margin */
+  .project > h2 { grid-row: 1; align-self: baseline; }
+  .project > .facts { grid-row: 1 / 3; align-self: baseline; margin-top: 0; }
+  .project-intro { grid-row: 2; }
+  .deliverables { grid-row: 3; }
+  .step-title { padding-left: 0; }
+  .step-title .q-no {
+    left: auto;
+    right: calc(100% + var(--axis-gap));
+  }
+  .plan > li {
+    grid-template-columns: [margin-start time-start] var(--margin-w) [margin-end time-end] var(--axis-gap) [main-start text-start] minmax(0, 1fr) [text-end main-end];
+  }
+  .plan-time { text-align: right; }
+  .shot-cap > .doc-links {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
   /* TopBuilder handoff example: implementation notes beside the resource page */
   .handoff-notes { grid-row: 3; align-self: start; }
   .resource-example { align-self: start; }
@@ -1210,7 +1335,7 @@ a:hover { text-decoration-thickness: 2px; }
    a screen do not, and the red strike prints even without backgrounds. */
 @media print {
   :root { --section: var(--s4); }
-  .skip-link, .menu, .nav-wide, .back, .demo-tabs, .demo-panel .ui-button, .footer-base p:last-child { display: none !important; }
+  .skip-link, .menu, .nav-wide, .back, .demo-tabs, .demo-panel .ui-button, .doc-links, .transcript:not([open]), .footer-base p:last-child { display: none !important; }
   .rw-strike, .ui-button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .course-demo .demo-panel[hidden] { display: grid !important; }
   .course-demo .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
@@ -1218,7 +1343,9 @@ a:hover { text-decoration-thickness: 2px; }
   figure, .entry, .prompts, .seq > li, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
   .footer-base { padding-top: var(--s2); }
 }
-/* closed <details> print open (Chromium; portfolio.js opens them elsewhere) */
+/* closed <details> print open (Chromium; portfolio.js opens them elsewhere),
+   except the York transcripts: they repeat the documents shown above them,
+   so they print only when the reader has opened them */
 @media print {
-  details::details-content { content-visibility: visible; }
+  details:not(.transcript)::details-content { content-visibility: visible; }
 }

@@ -122,10 +122,11 @@
 
 // Printing: open every closed disclosure on the page so samples and notes
 // print (Chromium already does this from the stylesheet), then close them.
+// The York transcripts stay as the reader left them; closed, they don't print.
 {
   const opened = [];
   window.addEventListener("beforeprint", () => {
-    for (const details of document.querySelectorAll("main details:not([open])")) {
+    for (const details of document.querySelectorAll("main details:not([open]):not(.transcript)")) {
       details.open = true;
       opened.push(details);
     }
