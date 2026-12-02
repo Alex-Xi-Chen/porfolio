@@ -1,182 +1,212 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-CA" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbe8bf">
+  <meta name="theme-color" content="#f5f7fa">
   <title>TopBuilder · From wireframe to handoff — Sandy Cao</title>
   <meta name="description" content="Figma wireframes, team feedback and developer handoff for TopBuilder, a renovation platform for Toronto-area homeowners and contractors.">
   <link rel="canonical" href="https://sandycaodesigner.com/work/ux-design-handoff.html">
   <meta property="og:title" content="TopBuilder · From wireframe to handoff — Sandy Cao">
   <meta property="og:description" content="Figma wireframes, team feedback and developer handoff for TopBuilder, a renovation platform for Toronto-area homeowners and contractors.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://sandycaodesigner.com/assets/topbuilder/home.webp">
+  <meta property="og:image" content="https://sandycaodesigner.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sandy Cao, instructional designer. On a ruled exercise page, the course instruction “Engage with the course resources.” is struck through in red and rewritten as “Open the reading list and choose one example you’d like to discuss with a partner.”">
   <meta property="og:url" content="https://sandycaodesigner.com/work/ux-design-handoff.html">
-  <link rel="icon" type="image/svg+xml" href="../assets/icons/notebook.svg">
-  <link rel="preload" href="../assets/fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/notebook.css">
-  <link rel="stylesheet" href="../assets/topbuilder/case.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preload" href="../assets/fonts/schola-web-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/schola-web-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
   <script defer src="../assets/portfolio.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+
 <header class="site-header">
-  <div class="wrap nav-shell">
-    <a class="brand" href="../index.html" aria-label="Sandy Cao, home">Sandy Cao</a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a>
+  <div class="sheet">
+    <p class="masthead">
+      <a class="brand" href="../index.html" aria-label="Sandy Cao, home">Sandy Cao</a>
+      <span class="role">Instructional designer, Toronto</span>
+    </p>
+    <nav class="nav-wide" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../assets/Sandy-Cao-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="vh"> (PDF, opens in a new tab)</span></a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main menu">
+        <a href="../index.html#work">Work</a>
         <a href="../index.html#about">About</a>
-        <a href="../assets/Sandy-Cao-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-        <a href="#contact">Contact</a></nav>
-    <details class="mobile-nav">
-      <summary>Menu <img class="icon" src="../assets/icons/list.svg" aria-hidden="true" alt="" width="20" height="20"></summary>
-      <nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a>
-        <a href="../index.html#about">About</a>
-        <a href="../assets/Sandy-Cao-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-        <a href="#contact">Contact</a></nav>
+        <a href="../assets/Sandy-Cao-Resume.pdf" target="_blank" rel="noopener">Résumé<span class="vh"> (PDF, opens in a new tab)</span></a>
+        <a href="#contact">Contact</a>
+      </nav>
     </details>
   </div>
 </header>
-<main class="tb-case" id="main" tabindex="-1">
-  <section class="tb-intro wrap" aria-labelledby="case-title">
-    <a class="back-link" href="../index.html#work"><img class="icon" src="../assets/icons/arrow-left.svg" alt="" width="20" height="20"> All work</a>
-    <div class="tb-intro-grid">
-      <div>
-        <p class="kicker">TopBuilder · UX/UI design</p>
-        <h1 id="case-title">From wireframe to handoff</h1>
-        <p class="tb-lead">TopBuilder connects homeowners in the Greater Toronto Area with local renovation contractors. I turn stakeholder requirements into Figma wireframes and prototypes for website updates, then review the designs with developers and project managers.</p>
-      </div>
-      <figure class="tb-figure">
-  <a class="tb-image-link" href="../assets/topbuilder/home.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. TopBuilder homepage with a cutaway house. Each room opens a matching project type.">
-    <img src="../assets/topbuilder/home.webp" srcset="../assets/topbuilder/home-880.webp 880w, ../assets/topbuilder/home.webp 2280w"
-         sizes="(max-width: 820px) 92vw, (max-width: 1450px) 56vw, 820px" width="2280" height="1100" fetchpriority="high" decoding="async" alt="TopBuilder homepage with a cutaway house. Each room opens a matching project type.">
-  </a>
-  <figcaption><span>The live homepage uses the house drawing as a project selector.</span><a href="https://topbuilderhome.com/" target="_blank" rel="noopener">Visit TopBuilder <img class="icon" src="../assets/icons/arrow-up-right.svg" alt="" width="16" height="16"></a></figcaption>
-</figure>
-    </div>
-    <dl class="project-facts">
+
+<main id="main" tabindex="-1">
+  <header class="sheet case-head" aria-labelledby="case-title">
+    <p class="back"><a href="../index.html#work">All work</a></p>
+    <h1 id="case-title" class="case-title">From wireframe to handoff</h1>
+    <dl class="facts-list">
       <div><dt>My role</dt><dd>UX/UI Designer</dd></div>
       <div><dt>Focus</dt><dd>Forms and navigation</dd></div>
       <div><dt>Audience</dt><dd>Greater Toronto Area homeowners and contractors</dd></div>
     </dl>
-  </section>
+    <p class="lead">TopBuilder connects homeowners in the Greater Toronto Area with local renovation contractors. I turn stakeholder requirements into Figma wireframes and prototypes for website updates, then review the designs with developers and project managers.</p>
+    <figure class="shot">
+      <a class="shot-link" href="../assets/topbuilder/home.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. TopBuilder homepage with a cutaway house. Each room opens a matching project type.">
+        <img src="../assets/topbuilder/home-880.webp" srcset="../assets/topbuilder/home-880.webp 880w, ../assets/topbuilder/home.webp 2280w"
+             sizes="(min-width: 880px) 48rem, calc(100vw - 3rem)" width="2280" height="1100" fetchpriority="high" decoding="async" alt="TopBuilder homepage with a cutaway house. Each room opens a matching project type.">
+      </a>
+      <figcaption class="shot-cap marginal">
+        <span>The live homepage uses the house drawing as a project selector.</span>
+        <a href="https://topbuilderhome.com/" target="_blank" rel="noopener">Visit TopBuilder<span class="vh"> (opens in a new tab)</span></a>
+      </figcaption>
+    </figure>
+  </header>
 
-  <section class="tb-journey wrap" aria-labelledby="journey-title">
+  <section class="sheet section case-section" aria-labelledby="journey-title">
     <h2 id="journey-title">Mapping the homeowner journey</h2>
     <p>I revise layouts and content in response to feedback, with a focus on accessibility and ease of navigation. On TopBuilder, a homeowner can start with a planning checklist and move to the matching form when they’re ready to describe the job.</p>
-    <ol class="tb-stages">
-      <li><strong>Plan</strong><span>Work through a project checklist.</span></li>
-      <li><strong>Get matched</strong><span>Describe the job and the timing.</span></li>
-      <li><strong>Compare</strong><span>Inspect a project and its details.</span></li>
-      <li><strong>Hire</strong><span>Agree on scope with a contractor.</span></li>
-      <li><strong>Review</strong><span>Give feedback after the work.</span></li>
+    <ol class="seq stages">
+      <li><strong>Plan</strong> <span>Work through a project checklist.</span></li>
+      <li><strong>Get matched</strong> <span>Describe the job and the timing.</span></li>
+      <li><strong>Compare</strong> <span>Inspect a project and its details.</span></li>
+      <li><strong>Hire</strong> <span>Agree on scope with a contractor.</span></li>
+      <li><strong>Review</strong> <span>Give feedback after the work.</span></li>
     </ol>
   </section>
 
-  <div class="tb-gallery">
-    <div class="wrap">
-      <section class="tb-spread" aria-labelledby="planning-title">
-        <div class="tb-copy">
-          <p class="kicker">Planning tools</p>
-          <h2 id="planning-title">A checklist for each stage of the job</h2>
-          <p>The kitchen checklist groups 18 tasks into planning, hiring, building and finishing. Homeowners can tick off tasks as they go or print a copy to take to the job.</p>
-        </div>
-        <figure class="tb-figure">
-  <a class="tb-image-link" href="../assets/topbuilder/checklist.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. Kitchen checklist with one of 18 tasks complete. The first group covers planning.">
-    <img src="../assets/topbuilder/checklist.webp" srcset="../assets/topbuilder/checklist-880.webp 880w, ../assets/topbuilder/checklist.webp 1562w"
-         sizes="(max-width: 820px) 92vw, (max-width: 1450px) 56vw, 820px" width="1562" height="926" loading="lazy" decoding="async" alt="Kitchen checklist with one of 18 tasks complete. The first group covers planning.">
-  </a>
-  <figcaption><span>Public site · Kitchen planning checklist</span><a href="https://topbuilderhome.com/#checklists/kitchen" target="_blank" rel="noopener">Open checklist <img class="icon" src="../assets/icons/arrow-up-right.svg" alt="" width="16" height="16"></a></figcaption>
-</figure>
-      </section>
-      <section class="tb-spread tb-reverse" aria-labelledby="request-title">
-        <div class="tb-copy">
-          <p class="kicker">Contractor matching</p>
-          <h2 id="request-title">Ask about the project first</h2>
-          <p>The matching form asks for the project type, the details of the work and then contact information. Choosing the kitchen in the homepage drawing carries “Kitchen remodel” into the first step of the form.</p>
-        </div>
-        <figure class="tb-figure">
-  <a class="tb-image-link" href="../assets/topbuilder/request.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. First step of the matching form with Kitchen remodel selected and Details and Contact still ahead.">
-    <img src="../assets/topbuilder/request.webp" srcset="../assets/topbuilder/request-880.webp 880w, ../assets/topbuilder/request.webp 1552w"
-         sizes="(max-width: 820px) 92vw, (max-width: 1450px) 56vw, 820px" width="1552" height="1326" loading="lazy" decoding="async" alt="First step of the matching form with Kitchen remodel selected and Details and Contact still ahead.">
-  </a>
-  <figcaption><span>Public site · Project selection</span><a href="https://topbuilderhome.com/#match/kitchen" target="_blank" rel="noopener">Open form <img class="icon" src="../assets/icons/arrow-up-right.svg" alt="" width="16" height="16"></a></figcaption>
-</figure>
-      </section>
-      <section class="tb-spread" aria-labelledby="tour-title">
-        <div class="tb-copy">
-          <p class="kicker">3D interaction</p>
-          <h2 id="tour-title">Show what changed in the room</h2>
-          <p>Numbered notes in the sample kitchen show where a wall came out and an island went in. Homeowners can switch between views or compare the room before and after the work.</p>
-        </div>
-        <figure class="tb-figure">
-  <a class="tb-image-link" href="../assets/topbuilder/kitchen-tour.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. Cutaway model of a renovated kitchen with five numbered hotspots and controls for Before, After, Overview, Inside and Plan.">
-    <img src="../assets/topbuilder/kitchen-tour.webp" srcset="../assets/topbuilder/kitchen-tour-880.webp 880w, ../assets/topbuilder/kitchen-tour.webp 1194w"
-         sizes="(max-width: 820px) 92vw, (max-width: 1450px) 56vw, 820px" width="1194" height="748" loading="lazy" decoding="async" alt="Cutaway model of a renovated kitchen with five numbered hotspots and controls for Before, After, Overview, Inside and Plan.">
-  </a>
-  <figcaption><span>Public site · Interactive example kitchen</span><a href="https://topbuilderhome.com/#how/compare" target="_blank" rel="noopener">Try the 3D tour <img class="icon" src="../assets/icons/arrow-up-right.svg" alt="" width="16" height="16"></a></figcaption>
-</figure>
-      </section>
-      <section class="tb-spread tb-reverse" aria-labelledby="reviews-title">
-        <div class="tb-copy">
-          <p class="kicker">Two-way review prototype</p>
-          <h2 id="reviews-title">Give each side time to write</h2>
-          <p>The demo uses fictional accounts to show how homeowners and contractors review each other. Feedback stays hidden until both sides submit or 14 days pass.</p>
-        </div>
-        <figure class="tb-figure">
-  <a class="tb-image-link" href="../assets/topbuilder/reviews-demo.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. Review-form example from the official demo. One side’s review stays hidden while the other gives feedback.">
-    <img src="../assets/topbuilder/reviews-demo.webp" srcset="../assets/topbuilder/reviews-demo-880.webp 880w, ../assets/topbuilder/reviews-demo.webp 1194w"
-         sizes="(max-width: 820px) 92vw, (max-width: 1450px) 56vw, 820px" width="1194" height="804" loading="lazy" decoding="async" alt="Review-form example from the official demo. One side’s review stays hidden while the other gives feedback.">
-  </a>
-  <figcaption><span>Official demo · Review form with fictional data</span><a href="https://topbuilderhome.com/demo/#how/reviews" target="_blank" rel="noopener">View demo <img class="icon" src="../assets/icons/arrow-up-right.svg" alt="" width="16" height="16"></a></figcaption>
-</figure>
-      </section>
-    </div>
-  </div>
+  <section class="sheet section case-section" aria-labelledby="planning-title">
+    <h2 id="planning-title">A checklist for each stage of the job</h2>
+    <p class="marginal">Planning tools</p>
+    <p>The kitchen checklist groups 18 tasks into planning, hiring, building and finishing. Homeowners can tick off tasks as they go or print a copy to take to the job.</p>
+    <figure class="shot">
+      <a class="shot-link" href="../assets/topbuilder/checklist.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. Kitchen checklist with one of 18 tasks complete. The first group covers planning.">
+        <img src="../assets/topbuilder/checklist-880.webp" srcset="../assets/topbuilder/checklist-880.webp 880w, ../assets/topbuilder/checklist.webp 1562w"
+             sizes="(min-width: 880px) 48rem, calc(100vw - 3rem)" width="1562" height="926" loading="lazy" decoding="async" alt="Kitchen checklist with one of 18 tasks complete. The first group covers planning.">
+      </a>
+      <figcaption class="shot-cap marginal">
+        <span>Public site</span>
+        <span>Kitchen planning checklist</span>
+        <a href="https://topbuilderhome.com/#checklists/kitchen" target="_blank" rel="noopener">Open checklist<span class="vh"> (opens in a new tab)</span></a>
+      </figcaption>
+    </figure>
+  </section>
 
-  <section class="tb-close wrap" aria-labelledby="launch-title">
-    <div><p class="kicker">Delivery</p><h2 id="launch-title">Preparing the developer handoff</h2></div>
-    <div class="tb-close-copy">
+  <section class="sheet section case-section" aria-labelledby="request-title">
+    <h2 id="request-title">Ask about the project first</h2>
+    <p class="marginal">Contractor matching</p>
+    <p>The matching form asks for the project type, the details of the work and then contact information. Choosing the kitchen in the homepage drawing carries “Kitchen remodel” into the first step of the form.</p>
+    <figure class="shot shot-tall">
+      <a class="shot-link" href="../assets/topbuilder/request.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. First step of the matching form with Kitchen remodel selected and Details and Contact still ahead.">
+        <img src="../assets/topbuilder/request-880.webp" srcset="../assets/topbuilder/request-880.webp 880w, ../assets/topbuilder/request.webp 1552w"
+             sizes="(min-width: 880px) 40rem, calc(100vw - 3rem)" width="1552" height="1326" loading="lazy" decoding="async" alt="First step of the matching form with Kitchen remodel selected and Details and Contact still ahead.">
+      </a>
+      <figcaption class="shot-cap marginal">
+        <span>Public site</span>
+        <span>Project selection</span>
+        <a href="https://topbuilderhome.com/#match/kitchen" target="_blank" rel="noopener">Open form<span class="vh"> (opens in a new tab)</span></a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sheet section case-section" aria-labelledby="tour-title">
+    <h2 id="tour-title">Show what changed in the room</h2>
+    <p class="marginal">3D interaction</p>
+    <p>Numbered notes in the sample kitchen show where a wall came out and an island went in. Homeowners can switch between views or compare the room before and after the work.</p>
+    <figure class="shot">
+      <a class="shot-link" href="../assets/topbuilder/kitchen-tour.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. Cutaway model of a renovated kitchen with five numbered hotspots and controls for Before, After, Overview, Inside and Plan.">
+        <img src="../assets/topbuilder/kitchen-tour-880.webp" srcset="../assets/topbuilder/kitchen-tour-880.webp 880w, ../assets/topbuilder/kitchen-tour.webp 1194w"
+             sizes="(min-width: 880px) 48rem, calc(100vw - 3rem)" width="1194" height="748" loading="lazy" decoding="async" alt="Cutaway model of a renovated kitchen with five numbered hotspots and controls for Before, After, Overview, Inside and Plan.">
+      </a>
+      <figcaption class="shot-cap marginal">
+        <span>Public site</span>
+        <span>Interactive example kitchen</span>
+        <a href="https://topbuilderhome.com/#how/compare" target="_blank" rel="noopener">Try the 3D tour<span class="vh"> (opens in a new tab)</span></a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sheet section case-section" aria-labelledby="reviews-title">
+    <h2 id="reviews-title">Give each side time to write</h2>
+    <p class="marginal">Two-way review prototype</p>
+    <p>The demo uses fictional accounts to show how homeowners and contractors review each other. Feedback stays hidden until both sides submit or 14 days pass.</p>
+    <figure class="shot">
+      <a class="shot-link" href="../assets/topbuilder/reviews-demo.webp" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab. Review-form example from the official demo. One side’s review stays hidden while the other gives feedback.">
+        <img src="../assets/topbuilder/reviews-demo-880.webp" srcset="../assets/topbuilder/reviews-demo-880.webp 880w, ../assets/topbuilder/reviews-demo.webp 1194w"
+             sizes="(min-width: 880px) 48rem, calc(100vw - 3rem)" width="1194" height="804" loading="lazy" decoding="async" alt="Review-form example from the official demo. One side’s review stays hidden while the other gives feedback.">
+      </a>
+      <figcaption class="shot-cap marginal">
+        <span>Official demo</span>
+        <span>Review form with fictional data</span>
+        <a href="https://topbuilderhome.com/demo/#how/reviews" target="_blank" rel="noopener">View demo<span class="vh"> (opens in a new tab)</span></a>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="sheet section case-section" aria-labelledby="launch-title">
+    <h2 id="launch-title">Preparing the developer handoff</h2>
+    <p class="marginal">Delivery</p>
+    <div class="prose">
       <p>I document design decisions and organize project files so developers can find the agreed layout and copy. For a form, the notes cover details such as which option stays selected and where keyboard focus moves next.</p>
       <p>The product screenshots show the implemented interface. Claude Code supported implementation and testing of the browser prototype.</p>
     </div>
   </section>
-  <section class="wrap tb-appendix" aria-label="Design handoff example">
-    <details>
-      <summary>Design handoff example</summary>
-      <p>For developer handoff, I document the main action, keyboard order and small-screen layout. This course-resource example shows the kind of notes I write.</p>
-      <div class="handoff-demo demo-card">
-<div class="resource-example" role="group" aria-label="Illustrative resource page"><div class="resource-inner">
-<p class="step-count">Course resources</p>
-<h3>Activity brief</h3>
-<p>Read the prompt and write one example from your experience.</p>
-<a class="sample-action" href="course-navigation.html#try-activity">Start activity <img class="icon" src="../assets/icons/arrow-right.svg" aria-hidden="true" alt="" width="20" height="20"></a><span class="resource-reading">Supporting reading</span>
-</div></div>
-<div class="handoff-notes">
-<h3>Implementation notes</h3>
-<details class="note" open><summary>Primary action</summary><p>Use a verb and its object. “Start activity” tells the learner where the control will take them.</p></details><details class="note"><summary>Keyboard order</summary><p>Place the activity link before supporting readings in the document order. Give each link a visible focus indicator.</p></details><details class="note"><summary>Small screens</summary><p>Keep the brief and its action together in one column, with the reading list immediately below.</p></details>
-</div>
-</div>
 
-    </details>
-  </section>
-<div class="wrap next-project">
-<a class="inline-link" href="../index.html#work"><img class="icon" src="../assets/icons/arrow-left.svg" aria-hidden="true" alt="" width="20" height="20"> All work</a><a class="next-link" href="course-navigation.html"><small>Next project</small><span>Finding the first course activity <img class="icon" src="../assets/icons/arrow-right.svg" aria-hidden="true" alt="" width="20" height="20"></span></a>
-</div></main>
-<footer id="contact" class="site-footer" tabindex="-1">
-  <div class="wrap">
-    <div class="contact-main">
-      <h2>Get in touch</h2>
-      <div class="contact-copy">
-        <p>I’d be happy to meet for a 15-minute virtual coffee to talk about instructional design, UX, or EdTech.</p>
-        <div class="contact-links">
-          <a href="mailto:sandycao1209@gmail.com?subject=Virtual%20coffee%20about%20instructional%20design">sandycao1209@gmail.com <img class="icon" src="../assets/icons/arrow-up-right.svg" aria-hidden="true" alt="" width="20" height="20"></a>
-          <a href="https://www.linkedin.com/in/sandy-cao-02976b243/" target="_blank" rel="noopener">LinkedIn <img class="icon" src="../assets/icons/arrow-up-right.svg" aria-hidden="true" alt="" width="20" height="20"></a>
+  <section class="sheet section case-section handoff" aria-label="Design handoff example">
+    <details class="disclosure handoff-details">
+      <summary>Design handoff example</summary>
+      <div class="handoff-body">
+        <p>For developer handoff, I document the main action, keyboard order and small-screen layout. This course-resource example shows the kind of notes I write.</p>
+        <div class="resource-example screen" role="group" aria-label="Illustrative resource page">
+          <p class="crumb">Course resources</p>
+          <h3>Activity brief</h3>
+          <p>Read the prompt and write one example from your experience.</p>
+          <a class="ui-button" href="course-navigation.html#try-activity">Start activity</a>
+          <span class="resource-reading">Supporting reading</span>
+        </div>
+        <div class="handoff-notes marginal">
+          <h3>Implementation notes</h3>
+          <h4>Primary action</h4>
+          <p>Use a verb and its object. “Start activity” tells the learner where the control will take them.</p>
+          <h4>Keyboard order</h4>
+          <p>Place the activity link before supporting readings in the document order. Give each link a visible focus indicator.</p>
+          <h4>Small screens</h4>
+          <p>Keep the brief and its action together in one column, with the reading list immediately below.</p>
         </div>
       </div>
+    </details>
+  </section>
+
+  <nav class="sheet section case-next" aria-label="Case studies">
+    <p class="next-link"><a href="course-navigation.html">Next case study: Finding the first course activity</a></p>
+    <p class="back"><a href="../index.html#work">All work</a></p>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <section class="section" id="contact" aria-labelledby="contact-title" tabindex="-1">
+    <div class="sheet">
+      <h2 id="contact-title">A 15-minute virtual coffee</h2>
+      <p class="contact-copy">I’d be happy to meet and talk about instructional design, UX, or EdTech.</p>
+      <p class="contact-email"><a href="mailto:sandycao1209@gmail.com?subject=Virtual%20coffee%20about%20instructional%20design">sandycao1209@gmail.com</a></p>
+      <p class="contact-other"><a class="action" href="https://www.linkedin.com/in/sandy-cao-02976b243/" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
     </div>
-    <div class="footer-base"><span>© 2026 Sandy Cao</span><a href="#top">Back to top <img class="icon" src="../assets/icons/arrow-up.svg" aria-hidden="true" alt="" width="20" height="20"></a></div>
+  </section>
+  <div class="sheet footer-base">
+    <p class="copyright">© 2026 Sandy Cao</p>
+    <p><a class="action" href="#top">Back to top</a></p>
   </div>
 </footer>
+
+</div>
 </body>
 </html>

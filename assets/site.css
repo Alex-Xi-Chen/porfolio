@@ -1,0 +1,1122 @@
+/* ==========================================================================
+   Sandy Cao: site stylesheet ("The rewrite")
+
+   One axis, the printed margin rule: margin text sits flush right against it,
+   the writing starts flush left from it. One ruled band, the homepage
+   specimen. One pen colour, used only for corrections.
+
+   1. Tokens: fonts, palette, type, spacing, sheet geometry
+   2. Base
+   3. Layout: the sheet and its margin rule
+   4. Components
+   5. Page: home
+   6. Page: case studies
+   7. Media queries, narrow to wide
+   8. Motion, reduced motion, forced colours
+   ========================================================================== */
+
+
+/* 1. Tokens =================================================================
+
+   Every face gets the same ascent/descent overrides, so one formula places a
+   baseline inside any line box: baseline = lineHeight / 2 + k * fontSize,
+   with k = (0.92 - 0.26) / 2 = 0.33. The hero's feint rules and the writing
+   lines in the York activity are drawn with it. */
+@font-face {
+  font-family: "Schola Web";
+  src: url("fonts/schola-web-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schola Web";
+  src: url("fonts/schola-web-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schola Web";
+  src: url("fonts/schola-web-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+/* A metric-matched local fallback keeps the ruled band steady during the swap. */
+@font-face {
+  font-family: "Schola Fallback";
+  src: local("Century Schoolbook"), local("CenturySchL-Roma"), local("Georgia");
+  ascent-override: 92%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* Palette: cool exercise paper, blue-black ink, one pen */
+  --paper: #f5f7fa;          /* page ground */
+  --ink: #1b2640;            /* text, links, focus rings: 14:1 on paper */
+  --ink-soft: #4a5874;       /* margin facts, captions, struck text: 6.7:1 */
+  --feint: #b7cbe2;          /* printed feint rules: hero band, writing lines */
+  --margin-rule: #e8a3a8;    /* printed margin rule: paper, not pen */
+  --pen: #c41e2e;            /* correction red: markup only, 5.5:1 */
+  --screen: #fff;            /* ground of anything that is a screen */
+  --screen-edge: rgb(27 38 64 / 26%);  /* edge of a screen laid on paper */
+  --control: #66738c;        /* edge of a form control: 4.8:1 on white */
+  --ink-hover: #34446b;      /* filled buttons on hover */
+
+  /* Families: serif for the writing, sans for the apparatus around it */
+  --serif: "Schola Web", "Schola Fallback", "Century Schoolbook", Georgia, serif;
+  --sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --k: 0.33;
+
+  /* Type scale (phones; the media queries step it up) */
+  --body: 1.0625rem;
+  --intro: 1.1875rem;
+  --small: .9375rem;
+  --h1: 1.5rem;              /* home: smaller than the specimen, by design */
+  --h1-case: 1.875rem;
+  --h2: 1.625rem;
+  --h3: 1.3125rem;
+  --num: 1.3125rem;          /* question numbers of the real sequences */
+  --S-max: 1.75rem;          /* hero specimen */
+
+  /* Spacing: one .75rem step and its multiples */
+  --s1: .75rem;
+  --s2: 1.5rem;
+  --s3: 2.25rem;
+  --s4: 3rem;
+  --s5: 3.75rem;
+  --s6: 4.5rem;
+  --s7: 5.25rem;
+  --section: var(--s5);      /* every section boundary, on every page */
+
+  /* The sheet: margin column | gap with the rule in it | main column */
+  --maxw: 80rem;
+  --gl: .75rem;              /* page edge to sheet, left */
+  --gr: 1.25rem;             /* page edge to sheet, right */
+  --margin-w: 0rem;          /* margin column */
+  --gap-l: 0rem;             /* margin text to rule */
+  --axis-gap: 1rem;          /* margin column to main column, rule inside */
+  --cols: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start] minmax(0, 1fr) [main-end];
+  --measure: 36em;
+}
+
+
+/* 2. Base =================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font: 400 var(--body)/1.6 var(--serif);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h2 { font-size: var(--h2); line-height: 1.15; letter-spacing: -.005em; }
+h3 { font-size: var(--h3); line-height: 1.3; }
+h4 { font-size: 1rem; }
+p { max-width: var(--measure); }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+button, textarea { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+[hidden] { display: none !important; }
+del, ins { text-decoration: none; }
+::selection { background: #cfdcee; color: var(--ink); }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+:where(main, section)[tabindex="-1"]:focus { outline: none; }
+
+.vh {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nowrap { white-space: nowrap; }
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: .5rem;
+  left: .5rem;
+  padding: .8rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 1rem/1.2 var(--sans);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; outline-color: var(--pen); }
+
+
+/* 3. Layout: the sheet and its margin rule ================================== */
+
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+/* The printed margin rule runs the full height of every page. */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(max(0px, (100% - var(--maxw) - var(--gl) - var(--gr)) / 2) + var(--gl) + var(--margin-w) + var(--gap-l));
+  width: 2px;
+  background: var(--margin-rule);
+  pointer-events: none;
+}
+.sheet {
+  box-sizing: content-box;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--gl) var(--gr);
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.sheet > * { grid-column: main; }
+
+/* One spacing step at every section boundary */
+.section { padding-top: var(--section); }
+
+
+/* 4. Components ============================================================= */
+
+/* 4.1 Site header. The name sits in the margin, flush against the rule, and
+   the nav starts from the rule. Phones: the name left, a <details> menu right
+   that works without JavaScript. */
+.site-header .sheet {
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start] minmax(0, 1fr) [menu-start] auto [menu-end main-end];
+  align-items: baseline;
+  padding-top: .5rem;
+}
+.masthead {
+  grid-column: main-start / menu-start;
+  grid-row: 1;
+  line-height: 1.2;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 1.25rem/1.2 var(--serif);
+  text-decoration: none;
+}
+.brand:hover { text-decoration-line: underline; }
+.role {
+  display: block;
+  font: 400 var(--small)/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.nav-wide { display: none; }
+.menu {
+  grid-column: menu;
+  grid-row: 1;
+  text-align: right;
+}
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-left: .75rem;
+  list-style: none;
+  font: 500 1rem/1.2 var(--sans);
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary::after {
+  content: "";
+  width: .45em;
+  height: .45em;
+  margin-left: .5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-.15em) rotate(45deg);
+}
+.menu[open] summary::after { transform: translateY(.1em) rotate(-135deg); }
+.menu nav {
+  display: grid;
+  justify-items: end;
+  padding-bottom: .5rem;
+}
+.nav-wide a, .menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font: 500 1rem/1.2 var(--sans);
+  text-decoration: none;
+}
+.menu a { justify-content: flex-end; padding-left: .5rem; }
+.nav-wide a:hover, .menu a:hover, .menu summary:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* 4.2 A link that names one action and where it goes */
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* 4.3 Margin text: the context the old site put in kickers and middle dots.
+   Below 880px it follows the thing it describes; from 880px it sits in the
+   margin, flush right against the rule. */
+.marginal, .facts, .facts-list {
+  font: 400 var(--small)/1.45 var(--sans);
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.facts > span { display: block; }
+.facts .facts-org { color: var(--ink); font-weight: 600; }
+.facts-list > div + div { margin-top: .5rem; }
+.facts-list dd { color: var(--ink); }
+
+/* 4.4 Real sequences only: numbered like questions in an exercise book.
+   Phones: the number hangs left of the text. From 880px: in the margin. */
+.q-no, .seq > li::before {
+  font: 700 var(--num)/1.2 var(--serif);
+  color: var(--ink);
+}
+.seq {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+  counter-reset: q;
+}
+.seq > li {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start] minmax(0, 1fr) [text-end main-end];
+  align-items: baseline;
+  counter-increment: q;
+}
+.seq > li + li { margin-top: .6rem; }
+.seq > li::before { content: counter(q); grid-column: num; grid-row: 1; }
+.seq > li > * { grid-column: text; max-width: var(--measure); }
+
+/* 4.5 Screens laid on the paper: screenshots and the UI examples */
+.shot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+  margin-top: var(--s3);
+}
+.shot > * { grid-column: main; }
+.shot-link {
+  display: block;
+  max-width: var(--shot-w, 48rem);
+  padding: clamp(.5rem, 1.1vw, .875rem);   /* a white mat, so no screen touches its edge */
+  border: 1px solid var(--screen-edge);
+  background: var(--screen);
+  cursor: zoom-in;
+}
+.shot-link img { width: 100%; }
+.shot-cap { margin-top: .6rem; }
+.shot-cap > span { display: block; }
+.shot-cap a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+.screen {
+  background: var(--screen);
+  border: 1px solid var(--screen-edge);
+}
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--screen);
+  font: 600 1rem/1.2 var(--sans);
+  text-decoration: none;
+}
+.ui-button:hover { background: var(--ink-hover); }
+
+/* 4.6 Disclosures, and the samples revealed only after the visitor acts.
+   Red appears inside a revealed sample, never above or beside the task. */
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  width: fit-content;
+  min-height: 44px;
+  list-style: none;
+  font: 600 1rem/1.3 var(--sans);
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::before {
+  content: "";
+  flex: none;
+  width: .45em;
+  height: .45em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.disclosure[open] > summary::before { transform: translateY(-.1em) rotate(45deg); }
+.disclosure > summary:hover {
+  text-decoration: underline 2px;
+  text-underline-offset: .2em;
+}
+.sample-body { padding: .5rem 0 .25rem; }
+.pen-strike {
+  text-decoration-line: line-through;
+  text-decoration-color: var(--pen);
+  text-decoration-thickness: max(2px, .07em);
+}
+.pen-mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline var(--pen);
+  text-decoration-thickness: max(2px, .08em);
+  text-underline-offset: .2em;
+  text-decoration-skip-ink: none;
+}
+
+/* 4.7 Contact and footer: on the same paper, the email is the one large action */
+.contact-copy { margin-top: var(--s1); }
+.contact-email { margin-top: var(--s1); }
+.contact-email a {
+  display: inline-block;
+  padding-block: .6rem;
+  font: 400 clamp(1.3rem, .55rem + 3.6vw, 2.5rem)/1.2 var(--serif);
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+.contact-other { margin-top: .25rem; }
+.footer-base {
+  padding-block: var(--section) var(--s2);
+  align-items: baseline;
+}
+.copyright {
+  grid-row: 1;
+  font: 400 .875rem/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.footer-base p:last-child { grid-row: 2; }
+
+
+/* 5. Page: home ============================================================= */
+
+/* 5.1 Hero: the ruled band. Every line inside it shares one pitch (--P); the
+   rules are drawn at that pitch, 1px under the specimen's baselines. */
+.hero {
+  container-type: inline-size;
+  overflow-x: clip;
+}
+.hero-grid {
+  /* phones and tablets: a fixed size, the struck line may wrap */
+  --S: var(--S-max);
+  --P: round(nearest, calc(var(--S) * 1.4), 1px);
+  --base: calc(var(--P) / 2 + var(--k) * var(--S));
+  /* rows: title, struck line, margin note, rewrite, caption, intro */
+  grid-template-rows: repeat(6, auto);
+  padding-top: 1.25rem;
+}
+/* The band ends on the rule under the last line of the rewrite. */
+.hero-grid::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 1 / 5;
+  margin-inline: -50cqi;
+  background-image: repeating-linear-gradient(to bottom, var(--feint) 0 1px, transparent 1px var(--P));
+  background-position: 0 round(nearest, calc(var(--base) + 1px), 1px);
+  pointer-events: none;
+}
+.hero-title {
+  grid-row: 1;
+  position: relative;
+  top: calc(var(--k) * (var(--S) - 1em));   /* its baseline on the rule */
+  font-size: var(--h1);
+  line-height: var(--P);
+  letter-spacing: -.005em;
+}
+.rewrite {
+  grid-column: 1 / -1;
+  grid-row: 2 / 6;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+}
+.rewrite > * { grid-column: main; }
+.rw-before, .rw-after {
+  max-width: none;
+  font-size: var(--S);
+  line-height: var(--P);
+}
+.rw-before { grid-row: 1; }
+.rw-strike {
+  --t: max(2px, .055em);
+  color: var(--ink-soft);
+  background-image: linear-gradient(var(--pen), var(--pen));
+  background-repeat: no-repeat;
+  background-size: 100% var(--t);
+  background-position: 0 calc(.69em - var(--t) / 2);
+}
+.pen-note {
+  grid-row: 2;
+  position: relative;
+  top: calc(var(--k) * (var(--S) - 1em));
+  font-style: italic;
+  font-size: 1.0625rem;
+  line-height: var(--P);
+  color: var(--pen);
+}
+/* phones: greedy breaks keep "the reading list" together; balance from 600px */
+.rw-after { grid-row: 3; text-wrap: pretty; }
+.rw-caption {
+  grid-row: 4;
+  max-width: 30rem;
+  padding-top: var(--s1);
+  font: 400 var(--small)/1.45 var(--sans);
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+.hero-intro {
+  grid-row: 6;
+  padding-top: var(--s2);
+}
+.hero-intro > p:first-child {
+  max-width: 34em;
+  font-size: var(--intro);
+  line-height: 1.5;
+}
+.hero-intro > p + p { margin-top: .5rem; }
+
+/* 5.2 Three case studies: title, facts beside it from 880px, body */
+.work-title { margin-bottom: var(--s2); }
+.entry {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.entry > * { grid-column: main; }
+.entry + .entry { margin-top: var(--s4); }
+.entry-title { grid-row: 1; }
+.entry-title a {
+  padding-block: .7rem;
+  text-decoration-color: var(--ink-soft);
+  text-underline-offset: .22em;
+}
+.entry-title a:hover { text-decoration-color: currentColor; }
+.entry .facts { grid-row: 2; margin-top: .35rem; }
+.entry-body { grid-row: 3; margin-top: var(--s1); }
+.entry-aside {
+  margin-top: .5rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.prompt-pair {
+  grid-row: 4;
+  max-width: 34em;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.prompt-before { color: var(--ink-soft); }
+.prompt-before del { text-decoration: line-through 1.5px var(--ink-soft); }
+.prompt-after { margin-top: .4rem; }
+.pair-note { grid-row: 5; margin-top: .5rem; }
+.entry-shot {
+  grid-row: 4;
+  max-width: 30rem;
+  margin-top: 1.25rem;
+}
+.entry-shot img {
+  border: 1px solid var(--screen-edge);
+  background: var(--screen);
+}
+.entry-shot figcaption { margin-top: .5rem; }
+
+/* 5.3 About */
+.about-story { grid-row: 2; margin-top: var(--s1); }
+.about-story > p + p { margin-top: 1rem; }
+.about-story > p:last-child { margin-top: .5rem; }
+.portrait {
+  grid-row: 3;
+  width: min(100%, 17rem);
+  margin-top: var(--s2);
+}
+.portrait img { border-radius: 2px; }
+.about-facts {
+  grid-row: 4;
+  margin-top: var(--s3);
+  font: 400 var(--small)/1.45 var(--sans);
+  color: var(--ink-soft);
+}
+.about-facts h3 {
+  font: 700 1rem/1.3 var(--sans);
+  color: var(--ink);
+}
+.about-facts h3 + * { margin-top: .4rem; }
+.about-facts * + h3 { margin-top: var(--s2); }
+.credentials li + li { margin-top: .65rem; }
+.credentials strong { display: block; color: var(--ink); font-weight: 600; }
+.credentials span { display: block; }
+.credentials strong, .credentials span, .about-facts p { text-wrap: balance; }
+
+
+/* 6. Page: case studies ===================================================== */
+
+/* 6.1 Header: h1 and lead in the main column, the facts beside the h1 */
+.case-head { padding-top: var(--s3); }
+.back { font: 500 1rem/1.2 var(--sans); }
+.back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.case-title {
+  max-width: 16em;
+  margin-top: var(--s1);
+  font-size: var(--h1-case);
+  line-height: 1.12;
+  letter-spacing: -.01em;
+}
+.case-head .facts-list { margin-top: var(--s1); }
+.lead {
+  max-width: 34em;
+  margin-top: var(--s1);
+  font-size: var(--intro);
+  line-height: 1.5;
+}
+
+/* 6.2 Story sections */
+.case-section > h2 + * { margin-top: var(--s1); }
+.case-section > .marginal { margin-top: .25rem; }
+.case-section > .marginal + * { margin-top: var(--s1); }
+.prose > * + * { margin-top: 1rem; }
+.prose ul { padding-left: 1.2em; list-style: disc; }
+.prose li { max-width: var(--measure); padding-left: .2em; }
+.prose li + li { margin-top: .35rem; }
+.prose li::marker { color: var(--ink-soft); }
+
+/* 6.3 York: the course-entry walkthrough. A screen in the main column; the
+   step numbers sit outside it, in the margin. Without JavaScript the three
+   steps stack; with it they become tabs (assets/portfolio.js). */
+.course-demo {
+  --demo-w: 46rem;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+  grid-template-rows: repeat(4, auto);
+  margin-top: var(--s3);
+  isolation: isolate;
+}
+.course-demo::before {
+  content: "";
+  grid-column: main;
+  grid-row: 1 / -1;
+  z-index: -1;
+  max-width: var(--demo-w);
+  background: var(--screen);
+  border: 1px solid var(--screen-edge);
+}
+.demo-tabs {
+  grid-column: main;
+  grid-row: 1;
+  display: flex;
+  gap: .25rem;
+  max-width: var(--demo-w);
+  padding: .375rem .5rem 0;
+  border-bottom: 1px solid var(--screen-edge);
+}
+.demo-tabs button {
+  flex: 0 1 auto;
+  min-height: 44px;
+  margin-bottom: -1px;
+  padding: .5rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: 600 .9375rem/1.2 var(--sans);
+  color: var(--ink-soft);
+}
+.demo-tabs button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+.demo-tabs [aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.demo-tabs button:focus-visible { outline-offset: -3px; }
+.demo-panel {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2.75rem [num-end body-start] minmax(0, 1fr) [body-end main-end];
+  align-items: baseline;
+}
+.demo-panel + .demo-panel { grid-row: 3; }
+.demo-panel + .demo-panel + .demo-panel { grid-row: 4; }
+.demo-panel:focus-visible { outline-offset: -3px; }
+/* without JavaScript, a rule between the stacked steps */
+.course-demo:not([data-ready]) .demo-panel + .demo-panel::before {
+  content: "";
+  grid-column: main;
+  grid-row: 1;
+  align-self: start;
+  max-width: var(--demo-w);
+  border-top: 1px solid var(--screen-edge);
+}
+.demo-panel .q-no { grid-column: num; grid-row: 1; padding-left: 1rem; }
+.panel-body {
+  grid-column: body;
+  grid-row: 1;
+  max-width: var(--demo-w);
+  padding: 1.25rem 1rem 1.5rem 0;
+}
+.panel-body > * + * { margin-top: var(--s1); }
+.panel-body > .ui-button { margin-top: var(--s2); }
+.instruction {
+  font-size: 1.3125rem;
+  line-height: 1.4;
+}
+.write-label {
+  display: block;
+  font: 600 1rem/1.4 var(--sans);
+}
+.panel-body > .write-label { margin-top: var(--s2); }
+.panel-body > .write { margin-top: .5rem; }
+/* The learner writes on lines: feint rules as the textarea's baseline grid */
+.write {
+  --ts: 1.1875rem;
+  --tp: 2rem;
+  --pad: .25rem;
+  display: block;
+  width: 100%;
+  padding: var(--pad) .75rem;
+  border: 1px solid var(--control);
+  border-radius: 2px;
+  font: 400 var(--ts)/var(--tp) var(--serif);
+  background-color: var(--screen);
+  background-image: linear-gradient(to bottom, transparent calc(var(--tp) - 1px), var(--feint) calc(var(--tp) - 1px));
+  background-size: 100% var(--tp);
+  background-position: 0 round(nearest, calc(var(--pad) - var(--tp) / 2 + var(--k) * var(--ts) + 2px), 1px);
+  background-attachment: local;
+  resize: vertical;
+  field-sizing: content;
+  min-height: calc(3 * var(--tp) + 2 * var(--pad) + 2px);
+}
+.write::placeholder { color: var(--ink-soft); opacity: 1; }
+.panel-body > .sample { margin-top: var(--s2); }
+.sample-before { font-size: 1.125rem; color: var(--ink-soft); }
+.sample-after { margin-top: .2rem; font-size: 1.25rem; line-height: 1.45; }
+
+/* 6.4 Ontario Tech: a peer discussion activity, printed on the paper. Prompt
+   A and Prompt B are two options to compare; nothing is marked until the
+   visitor opens the sample reflection. */
+.activity {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+  margin-top: var(--s3);
+}
+.activity > * { grid-column: main; }
+.activity > .seq { grid-column: 1 / -1; }
+.prompts {
+  display: grid;
+  gap: var(--s2);
+  max-width: 46rem;
+  margin-top: var(--s2);
+}
+.prompt h4 { font: 700 var(--small)/1.4 var(--sans); }
+.prompt p {
+  margin-top: .3rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.activity .seq { margin-top: var(--s3); }
+.activity .sample { margin-top: var(--s2); }
+.activity .sample-body > p + p { margin-top: .75rem; }
+.marked { font-size: 1.1875rem; line-height: 1.6; }
+
+/* 6.5 TopBuilder: the homeowner journey, screenshots, the handoff example */
+.stages { margin-top: var(--s2); }
+.stages > li {
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start desc-start] minmax(0, 1fr) [text-end name-end desc-end main-end];
+}
+.stages > li > strong { grid-column: name; grid-row: 1; }
+.stages > li > span { grid-column: desc; grid-row: 2; }
+.shot-tall { --shot-w: 40rem; }
+.case-head .shot { margin-top: var(--s3); }
+
+.handoff-details { grid-column: 1 / -1; }
+.handoff-details > summary {
+  margin-left: calc(var(--margin-w) + var(--axis-gap));
+  font: 700 var(--h3)/1.3 var(--serif);
+}
+.handoff-body {
+  display: grid;
+  grid-template-columns: var(--cols);
+  padding-bottom: var(--s1);
+}
+.handoff-body > * { grid-column: main; }
+.handoff-body > p { margin-top: var(--s1); }
+.resource-example {
+  max-width: 28rem;
+  margin-top: var(--s2);
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+.crumb { font: 400 .875rem/1.4 var(--sans); color: var(--ink-soft); }
+.resource-example h3 { margin-top: .3rem; }
+.resource-example p:not(.crumb) { margin-top: .5rem; }
+.resource-example .ui-button { margin-top: var(--s1); }
+.resource-reading {
+  display: block;
+  margin-top: var(--s1);
+  padding-top: .5rem;
+  border-top: 1px solid var(--screen-edge);
+  font: 400 .875rem/1.4 var(--sans);
+  color: var(--ink-soft);
+}
+.handoff-notes { margin-top: var(--s2); }
+.handoff-notes h3 { font: 700 1rem/1.3 var(--sans); color: var(--ink); }
+.handoff-notes h4 {
+  margin-top: var(--s1);
+  font: 600 var(--small)/1.4 var(--sans);
+  color: var(--ink);
+}
+.handoff-notes p { margin-top: .15rem; }
+
+/* 6.6 Next case study: a plain link naming where it goes */
+.next-link { font: 400 var(--h3)/1.35 var(--serif); }
+.next-link a {
+  display: inline-block;
+  padding-block: .5rem;
+}
+.case-next .back { margin-top: .5rem; }
+
+
+/* 7. Media queries ========================================================== */
+
+/* 320: one step smaller so the specimen keeps a readable line */
+@media (max-width: 359px) {
+  :root {
+    --S-max: 1.625rem;
+    --h1: 1.375rem;
+    --h1-case: 1.75rem;
+  }
+  .pen-note { font-size: 1rem; }
+  .demo-tabs { padding-inline: .25rem; gap: 0; }
+  .demo-tabs button { padding-inline: .5rem; font-size: .875rem; }
+}
+
+/* 600: bigger steps, still one column */
+@media (min-width: 600px) {
+  :root {
+    --gl: 1.5rem;
+    --gr: 2rem;
+    --axis-gap: 1.5rem;
+    --body: 1.125rem;
+    --intro: 1.3125rem;
+    --h1: 1.75rem;
+    --h1-case: 2.25rem;
+    --h2: 1.875rem;
+    --h3: 1.4375rem;
+    --S-max: 2.25rem;
+    --section: var(--s6);
+  }
+  .hero-grid { padding-top: 1rem; }
+  .rw-after { text-wrap: balance; }
+  .pen-note { font-size: 1.125rem; }
+  .prompts { grid-template-columns: 1fr 1fr; }
+  .stages > li {
+    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start] 8.5rem [name-end] var(--s1) [desc-start] minmax(0, 1fr) [desc-end text-end main-end];
+  }
+  .stages > li > span { grid-row: 1; }
+}
+
+/* 880: the margin column opens. Context moves beside the thing it describes,
+   flush right against the rule. */
+@media (min-width: 880px) {
+  :root {
+    --gl: 2rem;
+    --gr: 2rem;
+    --margin-w: 11rem;
+    --gap-l: 1.25rem;
+    --axis-gap: 3rem;
+    --S-max: 3.25rem;
+    --h1: 1.875rem;
+    --h1-case: 2.5rem;
+    --h2: 2rem;
+    --h3: 1.5rem;
+    --num: 1.5rem;
+  }
+
+  /* header */
+  .site-header .sheet {
+    grid-template-columns: var(--cols);
+    padding-top: 1rem;
+  }
+  .masthead { grid-column: margin; text-align: right; }
+  .nav-wide {
+    grid-column: main;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-left: -.4rem;           /* padded targets, text still on the axis */
+  }
+  .nav-wide a { justify-content: center; padding-inline: .4rem; }
+  .menu { display: none; }
+
+  /* margin placement, shared */
+  .facts, .facts-list, .pair-note, .about-facts, .handoff-notes, .case-section > .marginal {
+    grid-column: margin;
+    text-align: right;
+  }
+
+  /* home: hero */
+  .hero-grid {
+    /* the struck instruction stays on one line beside its margin note */
+    --main: calc(min(100cqi - var(--gl) - var(--gr), var(--maxw)) - var(--margin-w) - var(--axis-gap));
+    --S: min(var(--S-max), calc(var(--main) / 16.4));
+    /* rows: title, struck line, rewrite, intro */
+    grid-template-rows: repeat(4, auto);
+    padding-top: 2.5rem;
+  }
+  .hero-grid::before { grid-row: 1 / 4; }
+  .rewrite { grid-row: 2 / 4; }
+  .rw-before { grid-row: 1; }
+  .rw-after { grid-row: 2; }
+  .pen-note, .rw-caption {
+    grid-column: margin;
+    align-self: start;
+    text-align: right;
+    top: 0;
+  }
+  /* two short lines; the last one sits on the struck line's rule */
+  .pen-note {
+    grid-row: 1;
+    line-height: 1.3;
+    margin-top: calc(var(--base) - 1.95em - var(--k) * 1em);
+  }
+  .pen-line { display: block; }
+  /* first line on the rule of the rewrite's first line */
+  .rw-caption {
+    grid-row: 2;
+    padding-top: 0;
+    margin-top: calc(var(--base) - .725em - var(--k) * 1em);
+  }
+  .hero-intro { grid-row: 4; }
+
+  /* home: case studies */
+  .entry { grid-template-rows: auto auto auto 1fr; }
+  .entry-title { align-self: baseline; }
+  .entry .facts, .pair-note { align-self: baseline; margin-top: 0; }
+  .entry .facts { grid-row: 1 / 3; }
+  .entry-body { grid-row: 2; margin-top: .6rem; }
+  .prompt-pair { grid-row: 3; align-self: baseline; }
+  .entry-shot { grid-row: 3; align-self: start; }
+  .pair-note { grid-row: 3; }
+
+  /* home: about */
+  .about-grid {
+    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start] minmax(0, 1fr) [photo-start] auto [main-end];
+    grid-template-rows: auto auto 1fr;
+  }
+  .about-grid > h2 { grid-row: 1; align-self: baseline; }
+  .about-story { grid-row: 2; grid-column: main-start / photo-start; }
+  .portrait {
+    grid-row: 2 / 4;
+    grid-column: photo-start / main-end;
+    width: clamp(12rem, 20vw, 17rem);
+    margin: .4rem 0 0 2.5rem;
+  }
+  .about-facts {
+    grid-row: 1 / 4;
+    align-self: baseline;
+    margin-top: 0;
+  }
+
+  /* footer */
+  .copyright { grid-column: margin; text-align: right; }
+  .footer-base p:last-child { grid-row: 1; }
+
+  /* case header: the back link and the facts in the margin */
+  .case-head { grid-template-rows: auto auto 1fr; }
+  .case-head .back { grid-column: margin; grid-row: 1; text-align: right; }
+  .case-title { grid-row: 2; align-self: baseline; margin-top: .25rem; }
+  .case-head .facts-list { grid-row: 2 / 4; align-self: baseline; margin-top: 0; }
+  .lead { grid-row: 3; }
+  .case-head .shot { grid-row: 4; }
+
+  /* a margin note beside a section heading */
+  .case-section > h2 { grid-row: 1; align-self: baseline; }
+  .case-section > .marginal {
+    grid-row: 1;
+    align-self: baseline;
+    margin-top: 0;
+  }
+  .case-section > .marginal + * { margin-top: var(--s1); }
+
+  /* screenshots: caption and link in the margin, beside the screen */
+  .shot-cap {
+    grid-column: margin;
+    grid-row: 1;
+    align-self: start;
+    margin-top: -.2rem;
+    text-align: right;
+  }
+
+  /* sequences: the number in the margin */
+  .seq > li {
+    grid-template-columns: [margin-start num-start] var(--margin-w) [margin-end num-end] var(--axis-gap) [main-start text-start] minmax(0, 1fr) [text-end main-end];
+  }
+  .seq > li::before, .demo-panel .q-no { text-align: right; }
+  .seq > li + li { margin-top: .75rem; }
+  .stages > li {
+    grid-template-columns: [margin-start num-start] var(--margin-w) [margin-end num-end] var(--axis-gap) [main-start text-start name-start] 9rem [name-end] var(--s2) [desc-start] minmax(0, 1fr) [desc-end text-end main-end];
+  }
+
+  /* York demo: the step number outside the screen, in the margin */
+  .demo-panel {
+    grid-template-columns: [margin-start num-start] var(--margin-w) [margin-end num-end] var(--axis-gap) [main-start body-start] minmax(0, 1fr) [body-end main-end];
+  }
+  .demo-panel .q-no { padding-left: 0; }
+  .panel-body { padding: 1.75rem 2rem 2rem; }
+  .demo-tabs { padding-inline: 1.25rem; }
+
+  /* TopBuilder handoff example: implementation notes in the margin */
+  .handoff-notes { grid-row: 2 / 4; align-self: start; }
+  .resource-example { grid-row: 2; }
+
+  /* next case study */
+  .case-next .next-link { grid-row: 1; align-self: baseline; }
+  .case-next .back {
+    grid-column: margin;
+    grid-row: 1;
+    align-self: baseline;
+    margin-top: 0;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1080px) {
+  :root {
+    --gl: 2.5rem;
+    --gr: 2.5rem;
+    --margin-w: 13.5rem;
+    --S-max: 3.75rem;
+    --h1: 2.125rem;
+    --h1-case: 2.75rem;
+    --section: var(--s7);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gl: 3rem;
+    --gr: 3rem;
+    --margin-w: 16.5rem;
+    --h1: 2.25rem;
+    --h1-case: 3rem;
+  }
+}
+
+/* Very wide screens: the whole sheet grows a little, so it stays centred and
+   in proportion instead of shrinking into the middle of empty paper. */
+@media (min-width: 1680px) {
+  html { font-size: min(112.5%, calc(100% + (100vw - 1680px) / 440)); }
+}
+
+
+/* 8. Motion, reduced motion, forced colours ================================
+
+   The one orchestrated moment: the strike, the question in the margin, then
+   the rewrite writes itself in. The final state is the default; this only
+   adds the motion, and only when the visitor has not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .rw-strike {
+    animation:
+      strike .55s cubic-bezier(.65, 0, .35, 1) .35s both,
+      fade-struck .45s ease-out .8s both;
+  }
+  .pen-note { animation: appear .35s ease-out .85s both; }
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .rw-ink {
+      background-image: linear-gradient(90deg, var(--ink) 0 94%, rgb(27 38 64 / 0));
+      background-repeat: no-repeat;
+      background-size: 106% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: write 1.05s cubic-bezier(.45, .05, .55, .95) 1s both;
+    }
+  }
+}
+@keyframes strike { from { background-size: 0% var(--t); } }
+@keyframes fade-struck { from { color: var(--ink); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes write {
+  0% { color: transparent; background-size: 0% 100%; }
+  99% { color: transparent; background-size: 106% 100%; }
+  100% { color: var(--ink); background-size: 106% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Windows high contrast: backgrounds are dropped, so use native marks. */
+@media (forced-colors: active) {
+  .rw-strike { background: none; text-decoration: line-through; }
+  .rw-ink { background: none; color: CanvasText; }
+  .demo-tabs button { border-bottom-color: Canvas; }
+  .demo-tabs [aria-selected="true"] { border-bottom-color: Highlight; }
+}

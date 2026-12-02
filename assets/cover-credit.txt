@@ -1,5 +1,13 @@
-Teaching notebook artwork
+Credits
 
-The desk, notebook and wireframe photographs are illustrations generated with OpenAI ImageGen for Sandy Cao’s portfolio. Project descriptions are based on her professional and academic work. The interactive examples were prepared for this website.
+Images
+The portrait (carriage-portrait-*.webp) is a photograph of Sandy Cao. The TopBuilder images (topbuilder/*.webp) are screenshots of the TopBuilder website and its official demo. og-image.png, the picture shown when a page is shared, is a screenshot of the homepage's opening composition. The site uses no generated or stock images.
 
-The interface uses Rubik and DM Sans under the SIL Open Font License and Phosphor icons under the MIT license. License text is included alongside the fonts and icons.
+Drawn for this site
+The ruled lines, the margin rule, the red corrections and the favicon (favicon.svg) are drawn with HTML, CSS and SVG. The site uses no icon set.
+
+Fonts
+Schola Web is a Latin subset of TeX Gyre Schola (GUST e-foundry), used under the GUST Font License. Atkinson Hyperlegible Next (Braille Institute) is used under the SIL Open Font License 1.1. The license texts and a note on how the files were made are in the fonts folder.
+
+Content
+Project descriptions are based on Sandy Cao’s professional and academic work. The interactive examples were prepared for this website.

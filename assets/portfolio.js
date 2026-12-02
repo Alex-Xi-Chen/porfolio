@@ -1,40 +1,27 @@
 "use strict";
 
-const mobileMenu = document.querySelector(".mobile-nav");
-if (mobileMenu) {
-  const menuSummary = mobileMenu.querySelector("summary");
-  mobileMenu.querySelector("nav").addEventListener("click", (event) => {
-    if (event.target.closest("a")) mobileMenu.open = false;
+// Phone menu: a <details> that works without JavaScript. With it, the menu
+// also closes after a jump link, on Escape, and on a click outside it.
+const menu = document.querySelector(".menu");
+if (menu) {
+  const menuSummary = menu.querySelector("summary");
+  menu.querySelector("nav").addEventListener("click", (event) => {
+    if (event.target.closest("a")) menu.open = false;
   });
   document.addEventListener("click", (event) => {
-    if (!mobileMenu.contains(event.target)) mobileMenu.open = false;
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && mobileMenu.open) {
-      mobileMenu.open = false;
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false;
       menuSummary.focus();
     }
   });
 }
 
-const portrait = document.querySelector(".about-portrait");
-if (portrait && "IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-  const photo = portrait.querySelector("img");
-  const showPortrait = () => portrait.removeAttribute("data-entering");
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < .12) return;
-    observer.disconnect();
-    if (photo.complete) {
-      showPortrait();
-    } else {
-      photo.addEventListener("load", showPortrait, {once: true});
-      photo.addEventListener("error", showPortrait, {once: true});
-    }
-  }, {threshold: .12});
-  portrait.setAttribute("data-entering", "");
-  observer.observe(portrait);
-}
-
+// York course-entry walkthrough. Without JavaScript the three steps are
+// stacked and numbered; with it they become tabs (arrow keys, Home, End),
+// the in-panel buttons move to the next step, and #try-activity opens step 3.
 const courseDemo = document.querySelector("[data-course-demo]");
 if (courseDemo) {
   const tabList = courseDemo.querySelector("[data-tablist]");
@@ -51,7 +38,6 @@ if (courseDemo) {
     for (const panel of panels) panel.hidden = panel.id !== panelId;
   }
 
-  tabList.setAttribute("role", "tablist");
   for (const tab of tabs) {
     tab.id = "tab-" + tab.dataset.tab;
     tab.setAttribute("role", "tab");
@@ -84,9 +70,14 @@ if (courseDemo) {
       document.getElementById(button.dataset.go).focus({preventScroll: true});
     });
   }
-  const requested = panels.find((panel) => location.hash === "#" + panel.id);
+
+  const requestedPanel = () => panels.find((panel) => location.hash === "#" + panel.id);
+  const requested = requestedPanel();
   activate(requested ? requested.id : panels[0].id);
+  window.addEventListener("hashchange", () => {
+    const panel = requestedPanel();
+    if (panel) activate(panel.id);
+  });
   tabList.hidden = false;
   courseDemo.dataset.ready = "true";
 }
-
