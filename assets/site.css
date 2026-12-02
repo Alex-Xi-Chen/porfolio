@@ -991,6 +991,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .case-next .back { margin-top: .5rem; }
 
+/* 6.8 Page not found (404.html): the way back, each link naming its page */
+.nf-links { margin: 0; padding: 0; list-style: none; }
+.nf-links li { font: 400 var(--h3)/1.35 var(--serif); }
+.nf-links a { display: inline-block; padding-block: .5rem; }
+
 
 /* 7. Media queries ========================================================== */
 
