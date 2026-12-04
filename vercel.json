@@ -5,6 +5,11 @@
       "has": [{ "type": "host", "value": "sandycaodesigner.vercel.app" }],
       "destination": "https://sandycaodesigner.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/work/collaborative-learning.html",
+      "destination": "/work/inclusive-classroom-guides.html",
+      "permanent": true
     }
   ]
 }

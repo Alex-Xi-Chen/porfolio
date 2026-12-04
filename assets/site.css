@@ -217,7 +217,7 @@
   --measure: 33em;           /* about 70 characters of Schola */
   --measure-lead: 34em;      /* the larger intro and lead type: about 66 */
   --screen-w: 46rem;         /* every screen laid on the paper ends on one edge */
-  --screen-w-small: 30rem;   /* a secondary screen: homepage entries, York documents */
+  --screen-w-small: 30rem;   /* a secondary screen: homepage entries, documents in a sequence */
 }
 
 
@@ -440,6 +440,7 @@ a:hover { text-decoration-thickness: 2px; }
   cursor: zoom-in;
 }
 .shot-link img { width: 100%; }
+.shot-link picture { display: block; }   /* a screen with a tighter crop for phones */
 /* a screen that leads to another part of the page, not to a larger image */
 .shot-link[href^="#"] { cursor: pointer; }
 .shot-small .shot-link {
@@ -645,7 +646,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .hero-intro > p + p { margin-top: .5rem; }
 
-/* 5.2 Three case studies: title, facts beside it from 55em, body */
+/* 5.2 Case studies. Each entry: title, facts beside it from 55em, body, then
+   one screen from the work with its caption (in the margin from 55em). */
 .work-title { margin-bottom: var(--s2); }
 .entry {
   grid-column: 1 / -1;
@@ -669,17 +671,6 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink-soft);
   font-style: italic;
 }
-.prompt-pair {
-  grid-row: 4;
-  max-width: var(--measure-lead);
-  margin-top: 1rem;
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
-.prompt-before { color: var(--ink-soft); }
-.prompt-before del { text-decoration: line-through 1.5px var(--ink-soft); }
-.prompt-after { margin-top: .4rem; }
-.pair-note { grid-row: 5; margin-top: .5rem; }
 .entry-shot {
   grid-row: 4;
   margin-top: 1.25rem;
@@ -689,7 +680,7 @@ a:hover { text-decoration-thickness: 2px; }
   max-width: var(--screen-w-small);
   padding: clamp(.375rem, .8vw, .625rem);   /* the same white mat as the case-study screens */
 }
-/* York: the journey map opens that step of the case study */
+/* a detail of a document opens the whole document in its case study */
 .entry-shot a {
   display: block;
   max-width: var(--screen-w-small);
@@ -743,6 +734,17 @@ a:hover { text-decoration-thickness: 2px; }
   font-size: var(--intro);
   line-height: 1.5;
 }
+/* Two links are set a size larger than the text, each a plain link naming
+   where it goes: the case study's own link (the work itself, opened where it
+   lives: the lesson in Genially, the portfolio as a PDF) and the link to the
+   next case study (6.9). In a header the work's link follows the lead and
+   comes before the screen, so the first screen offers the work and shows it. */
+.case-action, .next-link { font: 400 var(--h3)/1.35 var(--serif); }
+.case-action a, .next-link a {
+  display: inline-block;
+  padding-block: .5rem;
+}
+.case-action { margin-top: var(--s1); }
 
 /* 6.2 Story sections */
 .case-section > h2 + * { margin-top: var(--s1); }
@@ -751,6 +753,8 @@ a:hover { text-decoration-thickness: 2px; }
 .prose li { max-width: var(--measure); padding-left: .2em; }
 .prose li + li { margin-top: .35rem; }
 .prose li::marker { color: var(--ink-soft); }
+/* writing that resumes under a screen keeps a screen's distance from it */
+:is(.case-section, .deliverable) > .shot + p { margin-top: var(--s3); }
 
 /* 6.3 York: the course-entry walkthrough, a screen in the main column. From
    55em its step numbers hang outside it, in the margin. Without JavaScript,
@@ -833,14 +837,21 @@ a:hover { text-decoration-thickness: 2px; }
 .sample-before { font-size: 1.125rem; color: var(--ink-soft); }
 .sample-after { margin-top: .2rem; font-size: 1.25rem; line-height: 1.45; }
 
-/* 6.4 York: the course project. Its four deliverables are a real sequence,
+/* 6.4 A project shown as a real sequence: York's four deliverables, the
+   lesson's seven steps, Ontario Tech's nine weekly guides. The steps are
    numbered like the walkthrough: the number hangs left of the title on
    phones and sits in the margin from 55em. Each document is a screen on the
-   paper with its date and links beside it and a transcript under it; the
-   journey map, which carries the case study's question, is the one full-size
-   screen. The canvas's 30-minute plan is set as a timed list: on phones the
-   minutes head each item, from 37.5em they hang left of it, and from 55em
-   they stand in the margin, where the other sequences' numbers stand. */
+   paper with its date or page and its links beside it; its text is in a
+   transcript, under the screen (York, the guides) or after the whole
+   sequence (the lesson). A secondary screen shows that a document exists; a
+   full-size screen is the exception (on the York page the journey map, which
+   carries the case study's question). A step may have margin text of its own
+   (.step-note: the time the lesson gives a mission, a guide's topic and
+   date). It sits under the step's title below 55em; from 55em it stands in
+   the margin under the step's number, on the baseline of the step's first
+   line of text. The York canvas's 30-minute plan is set as a timed list: on
+   phones the minutes head each item, from 37.5em they hang left of it, and
+   from 55em they stand in the margin, where the sequences' numbers stand. */
 .project-intro { margin-top: var(--s1); }
 .deliverables, .deliverable, .plan, .plan > li {
   grid-column: 1 / -1;
@@ -863,8 +874,14 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: inherit;
 }
 .deliverable > p { margin-top: var(--s1); }
+.deliverable > .step-note {
+  margin-top: .25rem;
+  padding-left: 2rem;   /* on the title's edge, clear of the hanging number */
+}
 .deliverable .shot { margin-top: var(--s2); }
 .transcript { margin-top: var(--s1); }
+/* a text version of the whole sequence stands a step below its last screen */
+.deliverables ~ .transcript { margin-top: var(--s4); }
 .plan { margin-top: var(--s1); }
 .plan > li {
   grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start time-start text-start] minmax(0, 1fr) [time-end text-end main-end];
@@ -922,7 +939,54 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink-soft);
 }
 
-/* 6.5 Ontario Tech: a peer discussion activity, printed on the paper. Prompt
+/* 6.5 Ontario Tech: the nine weekly guides, labelled as the portfolio labels
+   them. "Week 10" is too wide to hang beside a title, so below 55em the week
+   stands on its own line above the guide's name; from 55em it stands in the
+   margin like the other steps' numbers, with the week's topic and date under
+   it. Three guides set out numbered steps and are the full-size screens; the
+   other seven are secondary screens. Below 55em a secondary screen is a
+   thumbnail with its page and link beside it, so the three stay the larger
+   ones on a phone too. */
+.guide .step-title { padding-left: 0; }
+.guide .step-title .q-no {
+  position: static;
+  display: block;
+}
+.guide > .step-note { padding-left: 0; }
+.guide .shot-small {
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start thumb-start] minmax(0, min(56%, 20rem)) [thumb-end cap-start] minmax(0, 1fr) [cap-end main-end];
+}
+.guide .shot-small .shot-link { grid-column: thumb; }
+.guide .shot-small .shot-cap {
+  grid-column: cap;
+  grid-row: 1;
+  align-self: start;
+  margin-top: -.2rem;
+  padding-left: .875rem;
+}
+
+/* 6.6 The lesson: a statement and what replies to it, a <dl>. The statement
+   is margin text: a wrong answer beside the sentence of feedback that
+   replies to it, a claim on the credits page beside what a visitor can
+   check. Below 55em each statement sits over its reply; from 55em it stands
+   in the margin, flush right against the rule, and the reply starts from the
+   rule on the same baseline. */
+.replies, .replies > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.replies { margin-top: var(--s1); }
+.replies > div + div { margin-top: 1rem; }   /* a paragraph apart, as in .prose */
+.replies dt, .replies dd { grid-column: main; }
+.replies dd {
+  max-width: var(--measure);
+  margin-top: .15rem;
+  text-wrap: pretty;
+}
+.replies + * { margin-top: var(--s2); }
+
+/* 6.7 Ontario Tech: a peer discussion activity, printed on the paper. Prompt
    A and Prompt B are two options to compare; nothing is marked until the
    visitor opens the sample reflection. */
 .activity {
@@ -948,7 +1012,7 @@ a:hover { text-decoration-thickness: 2px; }
 .activity .sample-body > p + p { margin-top: .75rem; }
 .marked { font-size: 1.1875rem; }
 
-/* 6.6 TopBuilder: the homeowner journey, screenshots, the handoff example */
+/* 6.8 TopBuilder: the homeowner journey, screenshots, the handoff example */
 .stages { margin-top: var(--s2); }
 .stages > li {
   grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start desc-start] minmax(0, 1fr) [text-end name-end desc-end main-end];
@@ -983,18 +1047,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .handoff-notes p { margin-top: .15rem; }
 
-/* 6.7 Next case study: a plain link naming where it goes */
-.next-link { font: 400 var(--h3)/1.35 var(--serif); }
-.next-link a {
-  display: inline-block;
-  padding-block: .5rem;
-}
+/* 6.9 Next case study: a plain link naming where it goes, set like the case
+   study's own link (6.1); the way back to the list sits under it, and in the
+   margin from 55em */
 .case-next .back { margin-top: .5rem; }
-
-/* 6.8 Page not found (404.html): the way back, each link naming its page */
-.nf-links { margin: 0; padding: 0; list-style: none; }
-.nf-links li { font: 400 var(--h3)/1.35 var(--serif); }
-.nf-links a { display: inline-block; padding-block: .5rem; }
 
 
 /* 7. Media queries ========================================================== */
@@ -1105,7 +1161,7 @@ a:hover { text-decoration-thickness: 2px; }
   }
 
   /* margin placement, shared */
-  .facts, .pair-note, .about-facts, .handoff-notes {
+  .facts, .about-facts, .handoff-notes {
     grid-column: margin;
     text-align: right;
   }
@@ -1156,11 +1212,12 @@ a:hover { text-decoration-thickness: 2px; }
   /* home: case studies */
   .entry { grid-template-rows: auto auto auto 1fr; }
   .entry-title { align-self: baseline; }
-  .entry .facts, .pair-note { align-self: baseline; margin-top: 0; }
-  .entry .facts { grid-row: 1 / 3; }
+  .entry .facts {
+    grid-row: 1 / 3;
+    align-self: baseline;
+    margin-top: 0;
+  }
   .entry-body { grid-row: 2; margin-top: .75rem; }
-  .prompt-pair { grid-row: 3; align-self: baseline; }
-  .pair-note { grid-row: 3; }
   /* the screenshot's caption in the margin beside it, as on the case study */
   .entry-shot {
     grid-column: 1 / -1;
@@ -1201,13 +1258,16 @@ a:hover { text-decoration-thickness: 2px; }
   .copyright { grid-column: margin; text-align: right; }
   .footer-base p:last-child { grid-row: 1; }
 
-  /* case header: the back link and the facts in the margin */
+  /* case header: the back link and the facts in the margin. Rows: back link,
+     title, lead, the work's own link if there is one, the screen. */
   .case-head { grid-template-rows: auto auto 1fr; }
   .case-head .back { grid-column: margin; grid-row: 1; text-align: right; }
   .case-title { grid-row: 2; align-self: baseline; margin-top: .25rem; }
   .case-head .facts { grid-row: 2 / 4; align-self: baseline; margin-top: 0; }
   .lead { grid-row: 3; }
   .case-head .shot { grid-row: 4; }
+  .case-head .case-action { grid-row: 4; }
+  .case-head .case-action ~ .shot { grid-row: 5; }
 
   /* screenshots: caption and link in the margin, beside the screen */
   .shot-cap {
@@ -1240,8 +1300,8 @@ a:hover { text-decoration-thickness: 2px; }
   .panel-body { padding: 1.75rem 2rem 2rem; }
   .demo-tabs { padding-inline: 1.25rem; }
 
-  /* York course project: its facts beside the title and introduction, the
-     deliverables' numbers and the plan's minutes in the margin */
+  /* a project shown as a sequence: its facts beside the title and
+     introduction, the steps' numbers and the plan's minutes in the margin */
   .project > h2 { grid-row: 1; align-self: baseline; }
   .project > .facts { grid-row: 1 / 3; align-self: baseline; margin-top: 0; }
   .project-intro { grid-row: 2; }
@@ -1251,6 +1311,17 @@ a:hover { text-decoration-thickness: 2px; }
     left: auto;
     right: calc(100% + var(--axis-gap));
   }
+  /* a step's own margin text: under its number, and on the baseline of the
+     first line of the step's text (the element after it, in the same row) */
+  .deliverable > .step-note {
+    grid-column: margin;
+    grid-row: 2 / span 2;
+    align-self: baseline;
+    margin-top: 0;
+    padding-left: 0;
+    text-align: right;
+  }
+  .step-note + * { grid-row: 2; align-self: baseline; }
   .plan > li {
     grid-template-columns: [margin-start time-start] var(--margin-w) [margin-end time-end] var(--axis-gap) [main-start text-start] minmax(0, 1fr) [text-end main-end];
   }
@@ -1258,6 +1329,36 @@ a:hover { text-decoration-thickness: 2px; }
   .shot-cap > .doc-links {
     flex-direction: column;
     align-items: flex-end;
+  }
+
+  /* Ontario Tech guides: the week in the margin, on the title's baseline. A
+     secondary screen goes back to the main column with its caption in the
+     margin. It is at most 62% of the column, so it stays clearly the smaller
+     one while the column is too narrow for a 46rem screen; from about 70em
+     it is the usual 30rem. */
+  .guide .step-title .q-no {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .guide .shot-small { grid-template-columns: var(--cols); }
+  .guide .shot-small .shot-link {
+    grid-column: main;
+    max-width: min(var(--screen-w-small), 62%);
+  }
+  .guide .shot-small .shot-cap {
+    grid-column: margin;
+    padding-left: 0;
+  }
+
+  /* the lesson's statements in the margin, each on its reply's baseline */
+  .replies > div { align-items: baseline; }
+  .replies dt {
+    grid-column: margin;
+    text-align: right;
+  }
+  .replies dd {
+    grid-row: 1;
+    margin-top: 0;
   }
 
   /* TopBuilder handoff example: implementation notes beside the resource page */
@@ -1290,7 +1391,7 @@ a:hover { text-decoration-thickness: 2px; }
   }
 }
 
-/* 82em (1312px): the explanation fits on one line (it is 44.9em of its own
+/* 82em (1312px): the explanation fits on one line (it is 44.7em of its own
    size wide), so it takes one ruled row, on its rule like the writing. */
 @media (min-width: 82em) {
   .rw-caption {
@@ -1372,18 +1473,39 @@ a:hover { text-decoration-thickness: 2px; }
   .course-demo .demo-panel[hidden] { display: grid !important; }
   .course-demo .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
   h2, h3, h4, summary { break-after: avoid; }
-  figure, .entry, .prompts, .seq > li, .plan > li, .rows > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
+  figure, .entry, .facts, .step-title, .prompts, .seq > li, .plan > li, .rows > div, .replies > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
   .footer-base { padding-top: var(--s2); }
+  /* The work's own link prints its address under it: the link's own when it
+     leaves the site, the one in data-address for a file on the site. A
+     header with that link in it is a row taller than the other case studies',
+     so its screen prints a size smaller and stays on the first sheet. */
+  .case-action a[href^="http"]::after, .case-action a[data-address]::after {
+    display: block;
+    font: 400 var(--small)/1.4 var(--sans);
+    overflow-wrap: anywhere;
+  }
+  .case-action a[href^="http"]::after { content: attr(href); }
+  .case-action a[data-address]::after { content: attr(data-address); }
+  .case-action ~ .shot .shot-link { max-width: 34rem; }
   /* Chromium can print a row over the one before it when a page breaks
-     inside grids nested this deep, so the York project's lists print as
-     blocks. Their text keeps the main column's edge; the plan's items and
-     the screens span the sheet as before, so the margin stays the margin. */
+     inside grids nested this deep, so the sequences of 6.4 print as blocks.
+     Their text keeps the main column's edge; the plan's items and the
+     screens span the sheet as before, so the margin stays the margin. */
   .deliverables, .deliverable, .plan { display: block; }
   .deliverable > :not(.plan, .shot) { margin-left: calc(var(--margin-w) + var(--axis-gap)); }
 }
+/* On a sheet wide enough for the margin column, a step's own margin text
+   floats back into it, under the step's number. */
+@media print and (min-width: 55em) {
+  .deliverable > .step-note {
+    float: left;
+    width: var(--margin-w);
+    margin: .15rem 0 0;
+  }
+}
 /* closed <details> print open (Chromium; portfolio.js opens them elsewhere),
-   except the York transcripts: they repeat the documents shown above them,
-   so they print only when the reader has opened them */
+   except the transcripts: they repeat the documents shown above them, so
+   they print only when the reader has opened them */
 @media print {
   details:not(.transcript)::details-content { content-visibility: visible; }
 }
