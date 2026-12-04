@@ -1,7 +1,7 @@
 Fonts used by this site
 
-schola-web-regular.woff2, schola-web-bold.woff2, schola-web-italic.woff2
-  Family name: Schola Web. Used for headings, body text and the margin notes.
+schola-web-regular.woff2, schola-web-bold.woff2
+  Family name: Schola Web, regular and bold. Used for headings and body text.
   Derived from TeX Gyre Schola 2.005 (B. Jackowski and J. M. Nowacki, GUST
   e-foundry), itself based on URW Century Schoolbook L. Subset to the Latin
   range and converted to WOFF2 with fontTools; the outlines are unchanged.
@@ -19,7 +19,7 @@ schola-web-regular.woff2, schola-web-bold.woff2, schola-web-italic.woff2
 
 atkinson-hyperlegible-next-latin-wght-normal.woff2
   Atkinson Hyperlegible Next, variable weight, Latin subset, unmodified.
-  Used for the navigation, margin facts, captions and form labels.
+  Used for the navigation, margin text and captions.
   Braille Institute / The Atkinson Hyperlegible Next Project Authors, from the
   @fontsource-variable/atkinson-hyperlegible-next npm package.
   License: LICENSE-atkinson-hyperlegible-next.txt (SIL Open Font License 1.1).

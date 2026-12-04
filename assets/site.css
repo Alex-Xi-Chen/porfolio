@@ -6,6 +6,11 @@
    the primary handwriting lines its four titles are written on. Colour
    comes with Sandy's photo and the pictures of her work.
 
+   Apart from her photo, every picture is of real work: a document or a
+   screen, laid on the paper as a white screen. A case study opens with what
+   was made, for whom and where, shows it, then goes through the work in its
+   own order, numbered in the margin where that order is a real sequence.
+
    Breakpoints are in em, so the layout follows the visitor's default font
    size: 37.5em, 55em, 67.5em, 80em and 105em are 600, 880, 1080, 1280 and
    1680px at the usual 16px.
@@ -23,11 +28,12 @@
 
 /* 1. Tokens =================================================================
 
-   Every face gets the same ascent/descent overrides, so one formula places a
-   baseline inside any line box: baseline = lineHeight / 2 + k * fontSize,
-   with k = (0.92 - 0.26) / 2 = 0.33. The writing lines in the York activity
-   are drawn with it. (The handwriting lines on the homepage take their place
-   from the text itself and need no formula: 5.2.) */
+   Every face gets the same ascent/descent overrides, so text stands on the
+   same baseline in any of them, and one formula finds it inside a line box:
+   baseline = lineHeight / 2 + k * fontSize, with k = (0.92 - 0.26) / 2 =
+   0.33. The homepage puts the top of the photo on the capitals of its title
+   with it (5.1). The handwriting lines take their place from the text itself
+   and need no formula (5.2). */
 @font-face {
   font-family: "Schola Web";
   src: url("fonts/schola-web-regular.woff2") format("woff2");
@@ -43,16 +49,6 @@
   src: url("fonts/schola-web-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
-  ascent-override: 92%;
-  descent-override: 26%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Schola Web";
-  src: url("fonts/schola-web-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
   ascent-override: 92%;
   descent-override: 26%;
@@ -90,14 +86,6 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Schola Fallback";
-  src: local("Century Schoolbook Italic"), local("CenturySchoolbook-Italic"), local("C059-Italic"), local("CenturySchL-Ital");
-  font-style: italic;
-  ascent-override: 92%;
-  descent-override: 26%;
-  line-gap-override: 0%;
-}
-@font-face {
   font-family: "Schola Fallback Georgia";
   src: local("Georgia");
   size-adjust: 105.5%;
@@ -112,15 +100,6 @@
   size-adjust: 101.6%;
   ascent-override: 90.6%;
   descent-override: 25.6%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Schola Fallback Georgia";
-  src: local("Georgia Italic"), local("Georgia-Italic");
-  font-style: italic;
-  size-adjust: 102.3%;
-  ascent-override: 89.9%;
-  descent-override: 25.4%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -170,19 +149,15 @@
   /* Palette: cool exercise paper, blue-black ink, two printed rules */
   --paper: #f5f7fa;          /* page ground */
   --ink: #1b2640;            /* text, links, focus rings: 14:1 on paper */
-  --ink-soft: #4a5874;       /* margin facts, captions, struck text: 6.7:1 */
-  --feint: #b7cbe2;          /* printed feint rules: handwriting lines, writing lines */
-  --margin-rule: #e8a3a8;    /* printed margin rule: paper, not pen */
-  --pen: #c41e2e;            /* correction red: inside a case study's revealed sample only, 5.5:1 */
+  --ink-soft: #4a5874;       /* margin text, captions, the things heard in the module plan's opening: 6.7:1 */
+  --feint: #b7cbe2;          /* printed feint rules: handwriting lines, the rule beside a transcript */
+  --margin-rule: #e8a3a8;    /* printed margin rule */
   --screen: #fff;            /* ground of anything that is a screen */
   --screen-edge: rgb(27 38 64 / 26%);  /* edge of a screen laid on paper */
-  --control: #66738c;        /* edge of a form control: 4.8:1 on white */
-  --ink-hover: #34446b;      /* filled buttons on hover */
 
   /* Families: serif for the writing, sans for the apparatus around it */
   --serif: "Schola Web", "Schola Fallback", "Schola Fallback Georgia", "Schola Fallback Noto", "Schola Fallback Times", serif;
   --sans: "Atkinson Hyperlegible Next", "Atkinson Fallback", system-ui, sans-serif;
-  --k: 0.33;
 
   /* Type scale (phones; the media queries step it up) */
   --body: 1.0625rem;
@@ -194,6 +169,7 @@
   --h2: 1.625rem;
   --h3: 1.3125rem;
   --num: 1.3125rem;          /* question numbers of the real sequences */
+  --task: 1.375rem;          /* the module plan's one task: the largest writing after a title */
 
   /* Spacing: one .75rem step and its multiples */
   --s1: .75rem;
@@ -240,13 +216,13 @@ body {
   font: 400 var(--body)/1.6 var(--serif);
   font-kerning: normal;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;   /* a word wider than a phone, at twice the text size, breaks */
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4 {
   font-weight: 700;
   line-height: 1.2;
   text-wrap: balance;
-  overflow-wrap: break-word;   /* a word wider than a phone, at twice the text size, breaks */
 }
 h2 { font-size: var(--h2); line-height: 1.15; letter-spacing: -.005em; }
 h3 { font-size: var(--h3); line-height: 1.3; }
@@ -254,10 +230,7 @@ p { max-width: var(--measure); }
 p, li { text-wrap: pretty; }     /* no paragraph ends on one short word */
 ul, ol { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
-button, textarea { font: inherit; color: inherit; }
-button, summary { cursor: pointer; }
-[hidden] { display: none !important; }
-del, ins { text-decoration: none; }
+summary { cursor: pointer; }
 ::selection { background: #cfdcee; color: var(--ink); }
 
 a {
@@ -285,6 +258,18 @@ a:hover { text-decoration-thickness: 2px; }
   white-space: nowrap;
 }
 .nowrap { white-space: nowrap; }
+/* a phrase that moves to the next line whole while a line can hold it, and
+   breaks inside only where the column is narrower than the phrase (a small
+   phone with the text at twice its size); it never takes a paragraph's
+   hanging indent */
+.phrase {
+  display: inline-block;
+  text-indent: 0;
+  text-wrap: balance;
+}
+/* a paragraph that opens with a work's name in quotation marks hangs the
+   mark (0.39em wide), so its first letter stands on the edge of the column */
+.hang-quote { text-indent: -.39em; }
 
 .skip-link {
   position: fixed;
@@ -327,7 +312,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 /* Children start in the main column. :where() keeps this default at zero
    specificity, so any component rule can move a child, whatever its order. */
-:where(.sheet, .shot, .work, .way, .activity, .deliverables, .deliverable) > * { grid-column: main; }
+:where(.sheet, .shot, .work, .way, .deliverables, .deliverable) > * { grid-column: main; }
 
 /* One spacing step at every section boundary */
 .section { padding-top: var(--section); }
@@ -336,7 +321,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* 4. Components ============================================================= */
 
 /* 4.1 Every control is at least one touch target tall, its label centred */
-:where(.brand, .menu summary, .nav-wide a, .menu a, .action, .back a, .shot-cap a, .ui-button) {
+:where(.brand, .menu summary, .nav-wide a, .menu a, .action, .back a, .shot-cap a) {
   display: inline-flex;
   align-items: center;
   min-height: var(--target);
@@ -395,7 +380,9 @@ a:hover { text-decoration-thickness: 2px; }
 /* 4.3 Margin text: the context the old site put in kickers and middle dots.
    Below 55em it follows the thing it describes; from 55em it sits in the
    margin, flush right against the rule. Facts are a <dl> whose labels are
-   read aloud but not shown; the first fact (the organization) is in ink. */
+   read aloud but not shown. The first fact is in ink: Sandy's role, or what
+   the work is. Where the work was made in a course or an internship, that
+   is the last fact, as quiet as the rest. */
 .marginal, .facts, .way-source, .about-facts {
   font: 400 var(--small)/1.45 var(--sans);
   color: var(--ink-soft);
@@ -403,31 +390,39 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .facts > div:first-child dd { color: var(--ink); font-weight: 600; }
 
-/* 4.4 Real sequences only: numbered like questions in an exercise book.
-   Phones: the number hangs left of the text. From 55em: in the margin. */
+/* 4.4 Real sequences only, numbered like questions in an exercise book: on
+   phones the number hangs left of the text, from 55em it stands in the
+   margin. The steps of a project carry their number in their title (.q-no,
+   6.4). A list of named stages (.seq: TopBuilder's homeowner journey) takes
+   its numbers from a counter; each stage is a name and a line about it, the
+   line under the name on phones and beside it from 37.5em. */
 .q-no, .seq > li::before { font: 700 var(--num)/1.2 var(--serif); }
 .seq {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: var(--cols);
+  margin-top: var(--s2);
   counter-reset: q;
 }
 .seq > li {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start] minmax(0, 1fr) [text-end main-end];
+  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end name-start desc-start] minmax(0, 1fr) [name-end desc-end main-end];
   align-items: baseline;
   counter-increment: q;
 }
 .seq > li + li { margin-top: .6rem; }
 .seq > li::before { content: counter(q); grid-column: num; grid-row: 1; }
-.seq > li > * { grid-column: text; max-width: var(--measure); }
+.seq > li > strong { grid-column: name; grid-row: 1; }
+.seq > li > span { grid-column: desc; grid-row: 2; max-width: var(--measure); }
 
-/* 4.5 Screens laid on the paper: screenshots and the UI examples, white with
-   a faint edge. Every screen is at most --screen-w wide, so their right
-   edges line up. A secondary screen, there to show that a document exists
-   while a transcript carries its text, is --screen-w-small wide. */
-.screen, .shot-link, .course-demo, .work-shot {
+/* 4.5 Screens laid on the paper: pictures of documents and screenshots,
+   white with a faint edge. Every screen is at most --screen-w wide, so their
+   right edges line up. A secondary screen, there to show that a document
+   exists while a transcript carries its text, is --screen-w-small wide. Each
+   has its caption beside it: what it is, its date or page, and its links
+   (full size, the PDF, the live page). */
+.shot-link, .work-shot {
   background: var(--screen);
   border: 1px solid var(--screen-edge);
 }
@@ -462,28 +457,18 @@ a:hover { text-decoration-thickness: 2px; }
 .shot-cap { margin-top: .6rem; }
 .shot-cap > span { display: block; }
 .shot-cap a { color: var(--ink); }
-/* a document's links (full size, PDF): side by side under it on phones,
-   one under another in the margin from 55em */
+/* a screen's links: side by side under it on phones, one under another in
+   the margin from 55em */
 .shot-cap > .doc-links {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.25rem;
 }
-.ui-button {
-  padding: calc(.55rem - 2px) calc(1rem - 2px);
-  border: 2px solid transparent;   /* unseen, but drawn in forced colours */
-  border-radius: 3px;
-  background: var(--ink);
-  color: var(--screen);
-  font: 600 1rem/1.2 var(--sans);
-  text-decoration: none;
-}
-.ui-button:hover { background: var(--ink-hover); }
 
-/* 4.6 Disclosures, and the samples revealed only after the visitor acts.
-   Red appears inside a revealed sample, never above or beside the task. */
-/* The chevron sits on the first line, so a summary that wraps still reads as
-   one control; the padding keeps a one-line summary centred in its target. */
+/* 4.6 Disclosures: a document's text, under its picture, or the whole
+   lesson's, after its steps. The chevron sits on the first line, so a
+   summary that wraps still reads as one control; the padding keeps a
+   one-line summary centred in its target. */
 .disclosure > summary {
   display: flex;
   align-items: baseline;
@@ -511,20 +496,6 @@ a:hover { text-decoration-thickness: 2px; }
 .disclosure > summary:hover {
   text-decoration: underline 2px;
   text-underline-offset: .2em;
-}
-.sample-body { padding: .5rem 0 .25rem; }
-.pen-strike {
-  text-decoration-line: line-through;
-  text-decoration-color: var(--pen);
-  text-decoration-thickness: max(2px, .07em);
-}
-.pen-mark {
-  background: none;
-  color: inherit;
-  text-decoration: underline var(--pen);
-  text-decoration-thickness: max(2px, .08em);
-  text-underline-offset: .2em;
-  text-decoration-skip-ink: none;
 }
 
 /* 4.7 Contact and footer: on the same paper, the email is the one large action */
@@ -559,7 +530,7 @@ a:hover { text-decoration-thickness: 2px; }
    the column is wide enough for the intro to keep clear of it. The frame
    shows her head and shoulders, so she can be recognized at this size; it
    hides the rest of the photograph. */
-.opening { padding-top: .75rem; }
+.opening { padding-top: .5rem; }
 .opening-text { display: flow-root; }
 .opening-title {
   font-size: var(--h1);
@@ -605,7 +576,7 @@ a:hover { text-decoration-thickness: 2px; }
    wrapped title has its rules where the first line has them. */
 .works-section {
   container-type: inline-size;
-  padding-top: 1.25rem;
+  padding-top: 1rem;
 }
 .works-title { font: 700 1.0625rem/1.3 var(--serif); }
 .works, .work {
@@ -629,7 +600,7 @@ a:hover { text-decoration-thickness: 2px; }
     --x-h: round(nearest, calc(var(--T) * .466 + .5px), 1px);   /* the row whose centre is nearest the x-height */
   }
 }
-.work + .work { margin-top: 1.625rem; }
+.work + .work { margin-top: 1.5rem; }
 .work-for {
   margin-bottom: .25rem;
   font: 600 var(--small)/1.4 var(--sans);
@@ -688,9 +659,6 @@ a:hover { text-decoration-thickness: 2px; }
   max-width: 36em;   /* from 80em: two lines for three of the four, four for the longest */
   margin-top: .125rem;
 }
-/* a line that opens with a work's name in quotation marks hangs the mark
-   (0.39em wide), so its first letter stands under the title's */
-.hang-quote { text-indent: -.39em; }
 /* the lesson's own link reads as the next line of the paragraph; its touch
    target reaches over the lines around it */
 .work-more { margin-block: calc((1.6em - var(--target)) / 2); }
@@ -704,7 +672,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: block;
   width: 10rem;
   max-width: 100%;
-  margin-top: .625rem;
+  margin-top: .5rem;
   overflow: hidden;
   line-height: 0;
 }
@@ -764,7 +732,7 @@ h2 + .way { margin-top: var(--s2); }
 }
 /* Group headings in the margin are serif, like every other heading, so they
    stand apart from the sans names listed under them. */
-.about-facts h3, .handoff-notes h3 {
+.about-facts h3 {
   font: 700 1.0625rem/1.3 var(--serif);
   color: var(--ink);
 }
@@ -778,11 +746,13 @@ h2 + .way { margin-top: var(--s2); }
 
 /* 6. Page: case studies ===================================================== */
 
-/* 6.1 Header: h1 and lead in the main column, the facts beside the h1 */
+/* 6.1 Header: what was made, for whom and where. The h1 and the lead stand
+   in the main column, the facts beside the h1, and the first picture of the
+   work follows. */
 .case-head { padding-top: var(--s3); }
 .back { font: 500 1rem/1.2 var(--sans); }
 .case-title {
-  max-width: 15em;   /* the York title wraps in Schola and in its fallback alike */
+  max-width: 16em;   /* each of the four titles takes two lines from 37.5em, in Schola and in its Times fallback alike */
   margin-top: var(--s1);
   font-size: var(--h1-case);
   line-height: 1.12;
@@ -798,7 +768,7 @@ h2 + .way { margin-top: var(--s2); }
 /* Two links are set a size larger than the text, each a plain link naming
    where it goes: the case study's own link (the work itself, opened where it
    lives: the lesson in Genially, the portfolio as a PDF) and the link to the
-   next case study (6.9). In a header the work's link follows the lead and
+   next case study (6.6). In a header the work's link follows the lead and
    comes before the screen, so the first screen offers the work and shows it. */
 .case-action, .next-link { font: 400 var(--h3)/1.35 var(--serif); }
 .case-action a, .next-link a {
@@ -817,102 +787,72 @@ h2 + .way { margin-top: var(--s2); }
 /* writing that resumes under a screen keeps a screen's distance from it */
 :is(.case-section, .deliverable) > .shot + p { margin-top: var(--s3); }
 
-/* 6.3 York: the course-entry walkthrough, a screen in the main column. From
-   55em its step numbers hang outside it, in the margin. Without JavaScript,
-   and below 37.5em, the three steps stack; from 37.5em JavaScript turns them
-   into tabs (assets/portfolio.js). */
-.course-demo {
-  max-width: var(--screen-w);
-  margin-top: var(--s3);
+/* 6.3 A <dl> set across the margin rule: each term is margin text and what
+   answers it is the writing. Below 55em the term sits over its answer; from
+   55em it stands in the margin, flush right against the rule, on the
+   baseline of the answer's first line.
+
+   The lesson has two (.replies): a wrong answer beside the sentence of
+   feedback that replies to it, and a claim on the credits page beside what
+   a visitor can check.
+
+   The module plan opens with one (.premise): what its learners hear at
+   work, in the empathy map's words, and what the plan asks them to do, from
+   the canvas. Each term names its source under it. The three things heard
+   are quiet, in the soft colour: one to a line, and in a row from 67.5em,
+   where the column has room for all three. The one task is the largest
+   writing on the page after the title; each clause of it is a .phrase. */
+.replies, .replies > div, .premise, .premise > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
 }
-.demo-tabs {
-  display: flex;
-  gap: .25rem;
-  padding: .375rem .5rem 0;
-  border-bottom: 1px solid var(--screen-edge);
+:is(.replies, .premise) :is(dt, dd) { grid-column: main; }
+.replies { margin-top: var(--s1); }
+.replies > div + div { margin-top: 1rem; }   /* a paragraph apart, as in .prose */
+.replies dd {
+  max-width: var(--measure);
+  margin-top: .15rem;
+  text-wrap: pretty;
 }
-.demo-tabs button {
-  min-height: var(--target);
-  margin-bottom: -1px;
-  padding: .5rem .7rem;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: none;
-  font: 600 .9375rem/1.2 var(--sans);
+.replies + * { margin-top: var(--s2); }
+.premise { margin-top: var(--s2); }
+.premise > div + div { margin-top: var(--s2); }
+.premise-label { color: var(--ink); font-weight: 600; }
+.premise-source { display: block; }
+.premise dd { margin-top: .25rem; }
+.premise-heard {
+  font-size: var(--intro);
+  line-height: 1.5;
   color: var(--ink-soft);
 }
-.demo-tabs button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
-.demo-tabs [aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.demo-tabs button:focus-visible { outline-offset: -3px; }
-.demo-panel {
-  --num-w: 2.75rem;
-  display: grid;
-  grid-template-columns: [num-start] var(--num-w) [num-end body-start] minmax(0, 1fr) [body-end];
-  align-items: baseline;
-}
-.demo-panel:focus-visible { outline-offset: -3px; }
-/* stacked steps get a rule between them */
-.course-demo:not([data-mode="tabs"]) .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
-/* with JavaScript on, the step buttons are there from the first paint */
-.js .course-demo:not([data-ready]) [data-go] { display: inline-flex !important; }
-.demo-panel .q-no { grid-column: num; grid-row: 1; padding-left: 1rem; }
-.panel-body {
-  grid-column: body;
-  grid-row: 1;
-  padding: 1.25rem 1rem 1.5rem 0;
-}
-.panel-body > * + * { margin-top: var(--s1); }
-.panel-body > .ui-button { margin-top: var(--s2); }
-.instruction {
-  font-size: 1.3125rem;
-  line-height: 1.4;
-}
-.write-label {
+/* three voices, not one sentence: each hangs its own quotation mark */
+.premise-heard > span {
   display: block;
-  font: 600 1rem/1.4 var(--sans);
+  text-indent: -.39em;
 }
-.panel-body > .write-label { margin-top: var(--s2); }
-.panel-body > .write { margin-top: .5rem; }
-/* The learner writes on lines: feint rules as the textarea's baseline grid */
-.write {
-  --ts: 1.1875rem;
-  --tp: 2rem;
-  --pad: .25rem;
-  display: block;
-  width: 100%;
-  padding: var(--pad) .75rem;
-  border: 1px solid var(--control);
-  border-radius: 2px;
-  font: 400 var(--ts)/var(--tp) var(--serif);
-  background-color: var(--screen);
-  background-image: linear-gradient(to bottom, transparent calc(var(--tp) - 1px), var(--feint) calc(var(--tp) - 1px));
-  background-size: 100% var(--tp);
-  background-position: 0 round(nearest, calc(var(--pad) - var(--tp) / 2 + var(--k) * var(--ts) + 2px), 1px);
-  background-attachment: local;
-  resize: vertical;
-  field-sizing: content;
-  min-height: calc(3 * var(--tp) + 2 * var(--pad) + 2px);
+.premise-asked {
+  max-width: 20em;   /* never one long line: two clauses, then the third */
+  font-size: var(--task);
+  line-height: 1.3;
 }
-.write::placeholder { color: var(--ink-soft); opacity: 1; }
-.panel-body > .sample { margin-top: var(--s2); }
-.sample-before { font-size: 1.125rem; color: var(--ink-soft); }
-.sample-after { margin-top: .2rem; font-size: 1.25rem; line-height: 1.45; }
 
-/* 6.4 A project shown as a real sequence: York's four deliverables, the
-   lesson's seven steps, Ontario Tech's nine weekly guides. The steps are
-   numbered like the walkthrough: the number hangs left of the title on
-   phones and sits in the margin from 55em. Each document is a screen on the
-   paper with its date or page and its links beside it; its text is in a
-   transcript, under the screen (York, the guides) or after the whole
-   sequence (the lesson). A secondary screen shows that a document exists; a
-   full-size screen is the exception (on the York page the journey map, which
-   carries the case study's question). A step may have margin text of its own
-   (.step-note: the time the lesson gives a mission, a guide's topic and
-   date). It sits under the step's title below 55em; from 55em it stands in
-   the margin under the step's number, on the baseline of the step's first
-   line of text. The York canvas's 30-minute plan is set as a timed list: on
-   phones the minutes head each item, from 37.5em they hang left of it, and
-   from 55em they stand in the margin, where the sequences' numbers stand. */
+/* 6.4 A project shown as a real sequence: the module plan's four documents,
+   the lesson's seven steps, the nine weekly guides. The number hangs left of
+   a step's title on phones and stands in the margin from 55em. Each document
+   is a screen on the paper with its date or page and its links beside it;
+   its text is in a transcript, under the screen (the module plan, the
+   guides) or after the whole sequence (the lesson). A secondary screen shows
+   that a document exists; a full-size screen is the exception (the module
+   plan's journey map; the three guides that set out numbered steps). A step
+   may have margin text of its own (.step-note: the time the lesson gives a
+   mission, a guide's topic and date). It sits under the step's title below
+   55em; from 55em it stands in the margin under the step's number, on the
+   baseline of the step's first line of text. The canvas's 30-minute plan is
+   set as a timed list: on phones the minutes head each item, from 37.5em
+   they hang left of it, and from 55em they stand in the margin, where the
+   sequences' numbers stand. A section with facts of its own (.project) has
+   them beside its title and introduction from 55em. */
 .project-intro { margin-top: var(--s1); }
 .deliverables, .deliverable, .plan, .plan > li {
   grid-column: 1 / -1;
@@ -1000,8 +940,8 @@ h2 + .way { margin-top: var(--s2); }
   color: var(--ink-soft);
 }
 
-/* 6.5 Ontario Tech: the nine weekly guides, labelled as the portfolio labels
-   them. "Week 10" is too wide to hang beside a title, so below 55em the week
+/* 6.5 The nine guides, labelled by week as the portfolio labels them.
+   "Week 10" is too wide to hang beside a title, so below 55em the week
    stands on its own line above the guide's name; from 55em it stands in the
    margin like the other steps' numbers, with the week's topic and date under
    it. Three guides set out numbered steps and are the full-size screens; the
@@ -1026,91 +966,9 @@ h2 + .way { margin-top: var(--s2); }
   padding-left: .875rem;
 }
 
-/* 6.6 The lesson: a statement and what replies to it, a <dl>. The statement
-   is margin text: a wrong answer beside the sentence of feedback that
-   replies to it, a claim on the credits page beside what a visitor can
-   check. Below 55em each statement sits over its reply; from 55em it stands
-   in the margin, flush right against the rule, and the reply starts from the
-   rule on the same baseline. */
-.replies, .replies > div {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: var(--cols);
-}
-.replies { margin-top: var(--s1); }
-.replies > div + div { margin-top: 1rem; }   /* a paragraph apart, as in .prose */
-.replies dt, .replies dd { grid-column: main; }
-.replies dd {
-  max-width: var(--measure);
-  margin-top: .15rem;
-  text-wrap: pretty;
-}
-.replies + * { margin-top: var(--s2); }
-
-/* 6.7 Ontario Tech: a peer discussion activity, printed on the paper. Prompt
-   A and Prompt B are two options to compare; nothing is marked until the
-   visitor opens the sample reflection. */
-.activity {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: var(--cols);
-  margin-top: var(--s3);
-}
-.prompts {
-  display: grid;
-  gap: var(--s2);
-  max-width: var(--screen-w);
-  margin-top: var(--s2);
-}
-.prompt h4 { font: 700 var(--small)/1.4 var(--sans); }
-.prompt p {
-  margin-top: .3rem;
-  font-size: 1.1875rem;
-  line-height: 1.45;
-}
-.activity .seq { margin-top: var(--s3); }
-.activity .sample { margin-top: var(--s2); }
-.activity .sample-body > p + p { margin-top: .75rem; }
-.marked { font-size: 1.1875rem; }
-
-/* 6.8 TopBuilder: the homeowner journey, screenshots, the handoff example */
-.stages { margin-top: var(--s2); }
-.stages > li {
-  grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start desc-start] minmax(0, 1fr) [text-end name-end desc-end main-end];
-}
-.stages > li > strong { grid-column: name; grid-row: 1; }
-.stages > li > span { grid-column: desc; grid-row: 2; }
-
-/* the handoff example: a resource page in the main column, the
-   implementation notes in the margin beside it from 55em */
-.resource-example {
-  max-width: 28rem;
-  margin-top: var(--s2);
-  padding: 1.25rem 1.5rem 1.5rem;
-}
-.crumb { font: 400 var(--xsmall)/1.4 var(--sans); color: var(--ink-soft); }
-.resource-example h3 { margin-top: .3rem; }
-.resource-example p:not(.crumb) { margin-top: .5rem; }
-.resource-example .ui-button { margin-top: var(--s1); }
-.resource-reading {
-  display: block;
-  margin-top: var(--s1);
-  padding-top: .5rem;
-  border-top: 1px solid var(--screen-edge);
-  font: 400 var(--xsmall)/1.4 var(--sans);
-  color: var(--ink-soft);
-}
-.handoff-notes { margin-top: var(--s2); }
-.handoff-notes h4 {
-  margin-top: var(--s1);
-  font: 600 var(--small)/1.4 var(--sans);
-  color: var(--ink);
-}
-.handoff-notes p { margin-top: .15rem; }
-
-/* 6.9 Next case study: a plain link naming where it goes, set like the case
-   study's own link (6.1); the way back to the list sits under it, and in the
-   margin from 55em */
+/* 6.6 Next case study: a plain link naming where it goes, set like the case
+   study's own link (6.1); the way back to the list of work sits under it,
+   and in the margin from 55em */
 .case-next .back { margin-top: .5rem; }
 
 
@@ -1121,12 +979,12 @@ h2 + .way { margin-top: var(--s2); }
   :root {
     --h1: 1.3125rem;
     --h1-case: 1.75rem;
+    --task: 1.25rem;
   }
 }
 
 /* 37.5em (600px): bigger steps, still one column. The four links leave the
-   menu, the homepage's pictures take the right edge, and the York
-   walkthrough becomes tabs. */
+   menu and the homepage's pictures take the right edge. */
 @media (min-width: 37.5em) {
   :root {
     --gl: 1.5rem;
@@ -1138,6 +996,7 @@ h2 + .way { margin-top: var(--s2); }
     --h1-case: 2.25rem;
     --h2: 1.875rem;
     --h3: 1.4375rem;
+    --task: 1.75rem;
     --section: var(--s6);
     --pic-w: 10rem;
     --pic-gap: 1.5rem;
@@ -1180,11 +1039,11 @@ h2 + .way { margin-top: var(--s2); }
     margin-top: 0;
   }
 
-  .prompts { grid-template-columns: 1fr 1fr; }
-  .stages > li {
-    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start] 8.5rem [name-end] var(--s1) [desc-start] minmax(0, 1fr) [desc-end text-end main-end];
+  /* a stage's line beside its name */
+  .seq > li {
+    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end name-start] 8.5rem [name-end] var(--s1) [desc-start] minmax(0, 1fr) [desc-end main-end];
   }
-  .stages > li > span { grid-row: 1; }
+  .seq > li > span { grid-row: 1; }
   /* journey map transcript: each row's label beside its text */
   .rows > div {
     display: grid;
@@ -1193,24 +1052,12 @@ h2 + .way { margin-top: var(--s2); }
     align-items: baseline;
   }
   .rows dd { margin-top: 0; }
-  /* York's 30-minute plan: the minutes hang left of each activity */
+  /* the 30-minute plan: the minutes hang left of each activity */
   .plan > li {
     grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start time-start] 3.5rem [time-end text-start] minmax(0, 1fr) [text-end main-end];
   }
   .plan strong { grid-row: 1; }
   .plan strong + span { grid-row: 2; }
-
-  /* With JavaScript on (the York page's <head> sets .js, and data-step from
-     the address), the first paint already matches the tabs, so a late script
-     cannot shift the page: only step 1, or the step named in the address. */
-  .js .course-demo:not([data-ready]) .demo-tabs { display: flex !important; }
-  .js .course-demo:not([data-ready]) .demo-panel { border-top: 0; }
-  .js .course-demo:not([data-ready]) .demo-panel:not(:first-of-type),
-  .js:is([data-step="activity-brief"], [data-step="try-activity"]) .course-demo:not([data-ready]) .demo-panel:first-of-type { display: none; }
-  .js[data-step="activity-brief"] .course-demo:not([data-ready]) #activity-brief,
-  .js[data-step="try-activity"] .course-demo:not([data-ready]) #try-activity { display: grid; }
-  /* a step opened from a link lands with the tabs above it in view */
-  .js .demo-panel { scroll-margin-top: 4.5rem; }
 }
 
 /* 55em (880px): the margin column opens. Context moves beside the thing it
@@ -1221,11 +1068,12 @@ h2 + .way { margin-top: var(--s2); }
     --margin-w: 12.75rem;
     --gap-l: 1.0625rem;
     --axis-gap: 2.25rem;
-    --h1: 1.75rem;
+    --h1: 1.625rem;
     --h1-case: 2.5rem;
     --h2: 2rem;
     --h3: 1.5rem;
     --num: 1.5rem;
+    --task: 1.875rem;
     --pic-w: 10.5rem;
     --pic-gap: 1.75rem;
   }
@@ -1245,7 +1093,7 @@ h2 + .way { margin-top: var(--s2); }
   }
 
   /* margin placement, shared */
-  .facts, .works-title, .work-for, .way-source, .about-facts, .handoff-notes {
+  .facts, .works-title, .work-for, .way-source, .about-facts {
     grid-column: margin;
     text-align: right;
   }
@@ -1292,15 +1140,16 @@ h2 + .way { margin-top: var(--s2); }
   .footer-base p:last-child { grid-row: 1; }
 
   /* case header: the back link and the facts in the margin. Rows: back link,
-     title, lead, the work's own link if there is one, the screen. */
+     title, lead, then the work's own link or the module plan's opening if
+     there is one, then the screen. */
   .case-head { grid-template-rows: auto auto 1fr; }
   .case-head .back { grid-column: margin; grid-row: 1; text-align: right; }
   .case-title { grid-row: 2; align-self: baseline; margin-top: .25rem; }
   .case-head .facts { grid-row: 2 / 4; align-self: baseline; margin-top: 0; }
   .lead { grid-row: 3; }
   .case-head .shot { grid-row: 4; }
-  .case-head .case-action { grid-row: 4; }
-  .case-head .case-action ~ .shot { grid-row: 5; }
+  .case-head :is(.case-action, .premise) { grid-row: 4; }
+  .case-head :is(.case-action, .premise) ~ .shot { grid-row: 5; }
 
   /* screenshots: caption and link in the margin, beside the screen */
   .shot-cap {
@@ -1311,27 +1160,12 @@ h2 + .way { margin-top: var(--s2); }
     text-align: right;
   }
 
-  /* sequences: the number in the margin */
+  /* the homeowner journey: the number in the margin */
   .seq > li {
-    grid-template-columns: [margin-start num-start] var(--margin-w) [margin-end num-end] var(--axis-gap) [main-start text-start] minmax(0, 1fr) [text-end main-end];
+    grid-template-columns: [margin-start num-start] var(--margin-w) [margin-end num-end] var(--axis-gap) [main-start name-start] 9rem [name-end] var(--s2) [desc-start] minmax(0, 1fr) [desc-end main-end];
   }
-  .seq > li::before, .demo-panel .q-no { text-align: right; }
+  .seq > li::before { text-align: right; }
   .seq > li + li { margin-top: .75rem; }
-  .stages > li {
-    grid-template-columns: [margin-start num-start] var(--margin-w) [margin-end num-end] var(--axis-gap) [main-start text-start name-start] 9rem [name-end] var(--s2) [desc-start] minmax(0, 1fr) [desc-end text-end main-end];
-  }
-
-  /* York demo: the step number hangs outside the screen, in the margin. Its
-     column is empty; the number is as wide as the margin and is pulled back
-     across the axis by the axis gap (and the screen's 1px edge). */
-  .demo-panel { --num-w: 0px; }
-  .demo-panel .q-no {
-    width: var(--margin-w);
-    margin-left: calc(-1px - var(--axis-gap) - var(--margin-w));
-    padding-left: 0;
-  }
-  .panel-body { padding: 1.75rem 2rem 2rem; }
-  .demo-tabs { padding-inline: 1.25rem; }
 
   /* a project shown as a sequence: its facts beside the title and
      introduction, the steps' numbers and the plan's minutes in the margin */
@@ -1364,7 +1198,7 @@ h2 + .way { margin-top: var(--s2); }
     align-items: flex-end;
   }
 
-  /* Ontario Tech guides: the week in the margin, on the title's baseline. A
+  /* the guides: the week in the margin, on the title's baseline. A
      secondary screen goes back to the main column with its caption in the
      margin. It is at most 62% of the column, so it stays clearly the smaller
      one while the column is too narrow for a 46rem screen; from about 70em
@@ -1383,20 +1217,17 @@ h2 + .way { margin-top: var(--s2); }
     padding-left: 0;
   }
 
-  /* the lesson's statements in the margin, each on its reply's baseline */
-  .replies > div { align-items: baseline; }
-  .replies dt {
+  /* a <dl> across the rule: each term in the margin, on its answer's baseline */
+  :is(.replies, .premise) > div { align-items: baseline; }
+  :is(.replies, .premise) dt {
     grid-column: margin;
     text-align: right;
   }
-  .replies dd {
+  :is(.replies, .premise) dd {
     grid-row: 1;
     margin-top: 0;
   }
-
-  /* TopBuilder handoff example: implementation notes beside the resource page */
-  .handoff-notes { grid-row: 3; align-self: start; }
-  .resource-example { align-self: start; }
+  .premise > div + div { margin-top: var(--s1); }
 
   /* next case study */
   .case-next .next-link { grid-row: 1; align-self: baseline; }
@@ -1416,7 +1247,7 @@ h2 + .way { margin-top: var(--s2); }
     --margin-w: 13.5rem;
     --gap-l: 1.25rem;
     --axis-gap: 3rem;
-    --h1: 1.875rem;
+    --h1: clamp(1.625rem, 1.625rem + (100vw - 67.5rem) * .03, 2rem);   /* grows with the titles, to the 2rem of 80em */
     --h1-case: 2.75rem;
     --section: var(--s7);
     --pic-w: 11.5rem;
@@ -1429,6 +1260,14 @@ h2 + .way { margin-top: var(--s2); }
     text-wrap: balance;
   }
   .portrait { margin-bottom: 0; }
+
+  /* the module plan: the column is wide enough for the three things heard
+     to stand in a row, a little apart */
+  .premise-heard {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.15em;
+  }
 }
 
 @media (min-width: 80em) {
@@ -1438,6 +1277,7 @@ h2 + .way { margin-top: var(--s2); }
     --margin-w: 16.5rem;
     --h1: 2rem;
     --h1-case: 3rem;
+    --task: 2rem;
     --pic-w: 12.5rem;
     --pic-gap: 2.5rem;
   }
@@ -1489,23 +1329,18 @@ h2 + .way { margin-top: var(--s2); }
 @media (forced-colors: active) {
   .work-title .ink { background: none; animation: none; }
   .work-shot::after { display: none; }
-  .pen-mark { background-color: Mark; color: MarkText; }
-  .demo-tabs button { border-bottom-color: Canvas; }
-  .demo-tabs [aria-selected="true"] { border-bottom-color: Highlight; }
 }
 
-/* Paper: every step, sample and note prints; the controls that only work on
+/* Paper: every step and every screen prints; the controls that only work on
    a screen do not, and the handwriting lines print even without backgrounds. */
 @media print {
   :root { --section: var(--s4); }
-  .skip-link, .menu, .nav-wide, .back, .demo-tabs, .demo-panel .ui-button, .doc-links, .transcript:not([open]), .footer-base p:last-child { display: none !important; }
-  .work-title a::before, .ui-button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .course-demo .demo-panel[hidden] { display: grid !important; }
-  .course-demo .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
+  .skip-link, .menu, .nav-wide, .back, .doc-links, .transcript:not([open]), .footer-base p:last-child { display: none !important; }
+  .work-title a::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   h2, h3, h4, summary { break-after: avoid; }
   /* margin text printed under a heading stays with the text that follows it */
   .facts, .step-note { break-after: avoid; }
-  figure, .work, .way, .facts, .step-title, .prompts, .seq > li, .plan > li, .rows > div, .replies > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
+  figure, .work, .way, .facts, .step-title, .seq > li, .plan > li, .rows > div, .replies > div, .premise > div, .site-footer { break-inside: avoid; }
   .footer-base { padding-top: var(--s2); }
   /* The work's own link prints its address under it: the link's own when it
      leaves the site, the one in data-address for a file on the site. A
