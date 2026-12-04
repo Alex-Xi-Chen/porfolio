@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Additions for work/digital-safety-lesson.html, to be folded into site.css.
+   The page is built from rules site.css already has (the case header, the
+   York project of 6.4, the screens of 4.5, the transcripts); only these are
+   new. Where each belongs:
+
+   A. .case-action        6.1, and the 55em block of section 7
+   B. text after a screen 6.2
+   C. .replies            a new 6.x, and the 55em block of section 7
+   D. print               section 8
+   ========================================================================== */
+
+
+/* A. The case study's own link: the work itself, opened where it lives. Set
+   like the "next case study" link (6.7). In the header it follows the lead
+   and comes before the screen, so the first screen offers the lesson and
+   shows it. */
+.case-action {
+  margin-top: var(--s1);
+  font: 400 var(--h3)/1.35 var(--serif);
+}
+.case-action a {
+  display: inline-block;
+  padding-block: .5rem;
+}
+
+
+/* B. Story sections: writing that resumes under a screen keeps the distance
+   the screen keeps from the writing above it. */
+.case-section > .shot + p { margin-top: var(--s3); }
+
+
+/* C. Lesson: a statement and what replies to it, a <dl>. The statement is
+   margin text: a wrong answer beside the sentence of feedback that replies
+   to it, a claim on the credits page beside what a visitor can check. Below
+   55em each statement sits over its reply; from 55em it stands in the
+   margin, flush right against the rule, and the reply starts from the rule
+   on the same baseline. */
+.replies, .replies > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+}
+.replies { margin-top: var(--s1); }
+.replies > div + div { margin-top: var(--s1); }
+.replies dt, .replies dd { grid-column: main; }
+.replies dd {
+  max-width: var(--measure);
+  margin-top: .15rem;
+}
+.replies + * { margin-top: var(--s2); }
+
+@media (min-width: 55em) {
+  /* the header's rows: back link, title, lead, the lesson's link, the screen */
+  .case-head .case-action { grid-row: 4; }
+  .case-head .case-action ~ .shot { grid-row: 5; }
+
+  .replies > div { align-items: baseline; }
+  .replies dt {
+    grid-column: margin;
+    text-align: right;
+  }
+  .replies dd {
+    grid-row: 1;
+    margin-top: 0;
+  }
+}
+
+
+/* D. Paper: the lesson's address prints after its link, and a statement
+   stays with its reply. */
+@media print {
+  .case-action a::after {
+    content: " " attr(href);
+    display: block;
+    font: 400 var(--small)/1.4 var(--sans);
+    overflow-wrap: anywhere;
+  }
+  .replies > div { break-inside: avoid; }
+}
