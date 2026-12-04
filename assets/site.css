@@ -1473,6 +1473,8 @@ a:hover { text-decoration-thickness: 2px; }
   .course-demo .demo-panel[hidden] { display: grid !important; }
   .course-demo .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
   h2, h3, h4, summary { break-after: avoid; }
+  /* margin text printed under a heading stays with the text that follows it */
+  .facts, .step-note { break-after: avoid; }
   figure, .entry, .facts, .step-title, .prompts, .seq > li, .plan > li, .rows > div, .replies > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
   .footer-base { padding-top: var(--s2); }
   /* The work's own link prints its address under it: the link's own when it
