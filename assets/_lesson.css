@@ -6,8 +6,9 @@
 
    A. .case-action        6.1, and the 55em block of section 7
    B. text after a screen 6.2
-   C. .replies            a new 6.x, and the 55em block of section 7
-   D. print               section 8
+   C. .step-time          6.4, and the 55em block of section 7
+   D. .replies            a new 6.x, and the 55em block of section 7
+   E. print               section 8
    ========================================================================== */
 
 
@@ -26,11 +27,24 @@
 
 
 /* B. Story sections: writing that resumes under a screen keeps the distance
-   the screen keeps from the writing above it. */
+   the screen keeps from the writing above it. The text version of the whole
+   lesson belongs to the sequence, not to its last screen, so it stands a
+   step below the last deliverable. */
 .case-section > .shot + p { margin-top: var(--s3); }
+.deliverables ~ .transcript { margin-top: var(--s4); }
 
 
-/* C. Lesson: a statement and what replies to it, a <dl>. The statement is
+/* C. A step's time, in the lesson's own words ("About 5 minutes"): margin
+   text for the steps that state one. Below 55em it sits under the step's
+   title, on the title's edge; from 55em it stands in the margin beside the
+   first line of the step's text, under the step's number. */
+.deliverable > .step-time {
+  margin-top: .25rem;
+  padding-left: 2rem;
+}
+
+
+/* D. Lesson: a statement and what replies to it, a <dl>. The statement is
    margin text: a wrong answer beside the sentence of feedback that replies
    to it, a claim on the credits page beside what a visitor can check. Below
    55em each statement sits over its reply; from 55em it stands in the
@@ -42,11 +56,12 @@
   grid-template-columns: var(--cols);
 }
 .replies { margin-top: var(--s1); }
-.replies > div + div { margin-top: var(--s1); }
+.replies > div + div { margin-top: 1rem; }   /* a paragraph apart, as in .prose */
 .replies dt, .replies dd { grid-column: main; }
 .replies dd {
   max-width: var(--measure);
   margin-top: .15rem;
+  text-wrap: pretty;
 }
 .replies + * { margin-top: var(--s2); }
 
@@ -54,6 +69,19 @@
   /* the header's rows: back link, title, lead, the lesson's link, the screen */
   .case-head .case-action { grid-row: 4; }
   .case-head .case-action ~ .shot { grid-row: 5; }
+
+  .deliverable > .step-time {
+    grid-column: margin;
+    grid-row: 2;
+    align-self: baseline;
+    margin-top: var(--s1);
+    padding-left: 0;
+    text-align: right;
+  }
+  .step-time + p {
+    grid-row: 2;
+    align-self: baseline;
+  }
 
   .replies > div { align-items: baseline; }
   .replies dt {
@@ -67,14 +95,23 @@
 }
 
 
-/* D. Paper: the lesson's address prints after its link, and a statement
-   stays with its reply. */
+/* E. Paper: the lesson's address prints under its link, and a statement
+   stays with its reply. A header with a link in it is a row taller than the
+   other case studies', so its screen prints a size smaller and stays on the
+   first sheet with the title. */
 @media print {
   .case-action a::after {
-    content: " " attr(href);
+    content: attr(href);
     display: block;
     font: 400 var(--small)/1.4 var(--sans);
     overflow-wrap: anywhere;
   }
+  .case-action ~ .shot .shot-link { max-width: 34rem; }
   .replies > div { break-inside: avoid; }
+  /* the steps print as blocks (section 8), so a step's time prints under its
+     title on any paper width */
+  .deliverable > .step-time {
+    margin-top: .25rem;
+    text-align: left;
+  }
 }
