@@ -2,8 +2,9 @@
    Sandy Cao: site stylesheet ("The rewrite")
 
    One axis, the printed margin rule: margin text sits flush right against it,
-   the writing starts flush left from it. One ruled band, the homepage
-   specimen. One pen colour, used only for corrections.
+   the writing starts flush left from it. One ruled element, on the homepage:
+   the primary handwriting lines its four titles are written on. Colour
+   comes with Sandy's photo and the pictures of her work.
 
    Breakpoints are in em, so the layout follows the visitor's default font
    size: 37.5em, 55em, 67.5em, 80em and 105em are 600, 880, 1080, 1280 and
@@ -24,8 +25,9 @@
 
    Every face gets the same ascent/descent overrides, so one formula places a
    baseline inside any line box: baseline = lineHeight / 2 + k * fontSize,
-   with k = (0.92 - 0.26) / 2 = 0.33. The hero's feint rules and the writing
-   lines in the York activity are drawn with it. */
+   with k = (0.92 - 0.26) / 2 = 0.33. The writing lines in the York activity
+   are drawn with it. (The handwriting lines on the homepage take their place
+   from the text itself and need no formula: 5.2.) */
 @font-face {
   font-family: "Schola Web";
   src: url("fonts/schola-web-regular.woff2") format("woff2");
@@ -165,13 +167,13 @@
 }
 
 :root {
-  /* Palette: cool exercise paper, blue-black ink, one pen */
+  /* Palette: cool exercise paper, blue-black ink, two printed rules */
   --paper: #f5f7fa;          /* page ground */
   --ink: #1b2640;            /* text, links, focus rings: 14:1 on paper */
   --ink-soft: #4a5874;       /* margin facts, captions, struck text: 6.7:1 */
-  --feint: #b7cbe2;          /* printed feint rules: hero band, writing lines */
+  --feint: #b7cbe2;          /* printed feint rules: handwriting lines, writing lines */
   --margin-rule: #e8a3a8;    /* printed margin rule: paper, not pen */
-  --pen: #c41e2e;            /* correction red: markup only, 5.5:1 */
+  --pen: #c41e2e;            /* correction red: inside a case study's revealed sample only, 5.5:1 */
   --screen: #fff;            /* ground of anything that is a screen */
   --screen-edge: rgb(27 38 64 / 26%);  /* edge of a screen laid on paper */
   --control: #66738c;        /* edge of a form control: 4.8:1 on white */
@@ -187,13 +189,11 @@
   --intro: 1.1875rem;
   --small: .9375rem;
   --xsmall: .875rem;
-  --h1: 1.5rem;              /* home: smaller than the specimen, by design */
+  --h1: 1.375rem;            /* home: quieter than the four titles, by design */
   --h1-case: 1.875rem;
   --h2: 1.625rem;
   --h3: 1.3125rem;
   --num: 1.3125rem;          /* question numbers of the real sequences */
-  --S-max: 1.75rem;          /* hero specimen */
-  --cap: 1.1875rem;          /* hero: the line explaining the correction */
 
   /* Spacing: one .75rem step and its multiples */
   --s1: .75rem;
@@ -217,7 +217,9 @@
   --measure: 33em;           /* about 70 characters of Schola */
   --measure-lead: 34em;      /* the larger intro and lead type: about 66 */
   --screen-w: 46rem;         /* every screen laid on the paper ends on one edge */
-  --screen-w-small: 30rem;   /* a secondary screen: homepage entries, documents in a sequence */
+  --screen-w-small: 30rem;   /* a secondary screen: a document in a sequence */
+  --pic-w: 0rem;             /* home: the column of pictures at the right edge, from 37.5em */
+  --pic-gap: 0rem;           /* home: that column's distance from the text */
 }
 
 
@@ -324,7 +326,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 /* Children start in the main column. :where() keeps this default at zero
    specificity, so any component rule can move a child, whatever its order. */
-:where(.sheet, .shot, .rewrite, .entry, .entry-shot, .activity, .deliverables, .deliverable) > * { grid-column: main; }
+:where(.sheet, .shot, .work, .way, .activity, .deliverables, .deliverable) > * { grid-column: main; }
 
 /* One spacing step at every section boundary */
 .section { padding-top: var(--section); }
@@ -393,7 +395,7 @@ a:hover { text-decoration-thickness: 2px; }
    Below 55em it follows the thing it describes; from 55em it sits in the
    margin, flush right against the rule. Facts are a <dl> whose labels are
    read aloud but not shown; the first fact (the organization) is in ink. */
-.marginal, .facts, .rw-caption, .about-facts {
+.marginal, .facts, .way-source, .about-facts {
   font: 400 var(--small)/1.45 var(--sans);
   color: var(--ink-soft);
   text-wrap: balance;
@@ -424,7 +426,7 @@ a:hover { text-decoration-thickness: 2px; }
    a faint edge. Every screen is at most --screen-w wide, so their right
    edges line up. A secondary screen, there to show that a document exists
    while a transcript carries its text, is --screen-w-small wide. */
-.screen, .shot-link, .course-demo, .entry-shot img {
+.screen, .shot-link, .course-demo, .work-shot {
   background: var(--screen);
   border: 1px solid var(--screen-edge);
 }
@@ -445,7 +447,7 @@ a:hover { text-decoration-thickness: 2px; }
 .shot-link[href^="#"] { cursor: pointer; }
 .shot-small .shot-link {
   max-width: var(--screen-w-small);
-  padding: clamp(.375rem, .8vw, .625rem);   /* the homepage entries' mat */
+  padding: clamp(.375rem, .8vw, .625rem);   /* a thinner mat for the smaller screen */
 }
 /* Screenshots that bring their own rounded frame get no mat. Their white
    corners are clipped to that frame, whose radius is 1.33% of the width. */
@@ -549,156 +551,203 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 5. Page: home ============================================================= */
 
-/* 5.1 Hero: the ruled band. Every line inside it shares one pitch (--P); the
-   rules are drawn at that pitch, 1px under the specimen's baselines.
-   Rows: title, struck line, margin note (phones), the line explaining the
-   correction, rewrite, intro. The explanation sits between the struck line
-   and the rewrite, so the red strike is explained the moment it is seen. */
-.hero {
-  container-type: inline-size;
-  overflow-x: clip;
-}
-.hero-grid {
-  /* below 55em: a fixed size, the struck line may wrap */
-  --S: var(--S-max);
-  --P: round(nearest, calc(var(--S) * 1.4), 1px);
-  --base: calc(var(--P) / 2 + var(--k) * var(--S));
-  padding-top: 1.25rem;
-}
-/* The band ends on the rule under the last line of the rewrite. */
-.hero-grid::before {
-  content: "";
-  grid-column: 1 / -1;
-  grid-row: 1 / 6;
-  margin-inline: -50cqi;
-  background-image: repeating-linear-gradient(to bottom, var(--feint) 0 1px, transparent 1px var(--P));
-  background-position: 0 round(nearest, calc(var(--base) + 1px), 1px);
-  pointer-events: none;
-}
-.hero-title {
-  grid-row: 1;
-  position: relative;
-  top: calc(var(--k) * (var(--S) - 1em));   /* its baseline on the rule */
+/* 5.1 Opening: her line, three sentences, and her photo at the right edge of
+   the main column, where the pictures of her work stand below it (5.2). Its
+   top is on the capitals of the title. On phones the title and the first
+   lines of the intro run beside it and the rest runs under it; from 37.5em
+   the intro keeps clear of it, as a column would. The frame shows her head
+   and shoulders, so she can be recognized at this size; it hides the rest of
+   the photograph. */
+.opening { padding-top: .75rem; }
+.opening-text { display: flow-root; }
+.opening-title {
   font-size: var(--h1);
-  /* on the pitch; only a very large default font size can outgrow it, and
-     then the lines part rather than overprint */
-  line-height: max(var(--P), 1.15em);
+  line-height: 1.2;
   letter-spacing: -.005em;
 }
-.rewrite {
-  grid-column: 1 / -1;
-  grid-row: 2 / 6;
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-template-rows: subgrid;
-}
-.rw-before, .rw-after {
-  max-width: none;
-  font-size: var(--S);
-  line-height: var(--P);
-}
-/* below 55em the title and the specimen are close in size: one empty ruled
-   line between them keeps the title from reading as the exercise's first line */
-.rw-before {
-  grid-row: 1;
-  margin-top: var(--P);
-  text-wrap: balance;
-}
-.rw-strike {
-  --t: max(2px, .055em);
-  color: var(--ink-soft);
-  background-image: linear-gradient(var(--pen), var(--pen));
-  background-repeat: no-repeat;
-  background-size: 100% var(--t);
-  background-position: 0 calc(.69em - var(--t) / 2);
-}
-.pen-note {
-  grid-row: 2;
-  position: relative;
-  top: calc(var(--k) * (var(--S) - 1em));
-  font-style: italic;
-  line-height: var(--P);
-  color: var(--pen);
-}
-/* The explanation: larger than margin text and in the reading path, every
-   line on a rule like the writing around it (line-height is the pitch, and
-   the same k shift puts each baseline on its rule). */
-.rw-caption {
-  grid-row: 3;
-  position: relative;
-  top: calc(var(--k) * (var(--S) - 1em));
-  max-width: none;
-  font-family: var(--serif);   /* Sandy's voice, like the intro below */
-  font-size: var(--cap);
-  line-height: var(--P);
-  color: var(--ink);
-}
-/* phones: greedy breaks keep "the reading list" together; balance from 37.5em */
-.rw-after { grid-row: 4; text-wrap: pretty; }
-.hero-intro {
-  grid-row: 6;
-  padding-top: var(--s2);
-}
-.hero-intro > p:first-child {
+.opening-intro {
   max-width: var(--measure-lead);
-  font-size: var(--intro);
+  margin-top: .5rem;
+  font-size: 1.125rem;   /* phones: one line less beside the photo than the lead size would take */
   line-height: 1.5;
 }
-.hero-intro > p + p { margin-top: .5rem; }
+.portrait {
+  float: right;
+  width: 6.25rem;
+  aspect-ratio: 4 / 3;
+  margin: calc(.208 * var(--h1)) 0 .375rem .875rem;   /* .208 = .6 + k - .722 */
+  overflow: hidden;
+  border-radius: 2px;
+}
+.portrait img {
+  width: 122.73%;
+  max-width: none;
+  margin: -31.25% 0 0 -11.36%;
+}
 
-/* 5.2 Case studies. Each entry: title, facts beside it from 55em, body, then
-   one screen from the work with its caption (in the margin from 55em). */
-.work-title { margin-bottom: var(--s2); }
-.entry {
+/* 5.2 What I've made: four rows, the one bold element of the page. Each row:
+   for whom, the title, one line about it, a picture of it. Phones: one
+   column, the label directly above its title. From 37.5em the picture stands
+   beside the text, its top edge on the title's top line. From 55em the label
+   moves into the margin, on the title's baseline, and so does the heading.
+
+   The titles are written on primary handwriting lines: a solid baseline, a
+   dashed midline at the x-height and a solid top line at the cap height
+   (0.466em and 0.722em in Schola), one set under each line of text, then the
+   gap in which the descenders hang.
+
+   --text is the width of the column a title is written in. The size follows
+   it: large enough for the two long titles to stand on one line where the
+   column allows (they are 16.7em wide), and otherwise for the longest half
+   of the longest title to (12.7em), between 1.5rem and 2.375rem. The pitch,
+   the cap height and the x-height are whole pixels, so every line of a
+   wrapped title has its rules where the first line has them. */
+.works-section {
+  container-type: inline-size;
+  padding-top: 1.25rem;
+}
+.works-title { font: 700 1.0625rem/1.3 var(--serif); }
+.works, .work {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: var(--cols);
 }
-.entry + .entry { margin-top: var(--s4); }
-.entry-title { grid-row: 1; }
-.entry-title a {
-  padding-block: .7rem;
-  text-decoration-color: var(--ink-soft);
-  text-underline-offset: .22em;
+.works {
+  --text: calc(min(100cqi - var(--gl) - var(--gr), var(--maxw)) - var(--margin-w) - var(--axis-gap) - var(--pic-w) - var(--pic-gap));
+  --T: 1.6875rem;
+  --TP: calc(var(--T) * 1.3);
+  --cap-h: calc(var(--T) * .722);
+  --x-h: calc(var(--T) * .466);
+  margin-top: .5rem;
 }
-.entry-title a:hover { text-decoration-color: currentColor; }
-.entry .facts { grid-row: 2; margin-top: 1rem; }   /* clear of the title's focus ring */
-.entry-body { grid-row: 3; margin-top: var(--s1); }
-/* York: the note on the homepage specimen closes the entry, after its picture */
-.entry-aside {
-  grid-row: 5;
-  margin-top: var(--s1);
-  color: var(--ink-soft);
-  font-style: italic;
+@supports (width: round(nearest, 1cqi, 1px)) {
+  .works {
+    --T: clamp(1.5rem, max(calc(var(--text) / 17.6), min(calc(var(--text) / 12.9), 1.875rem)), 2.375rem);
+    --TP: round(nearest, calc(var(--T) * 1.3), 1px);
+    --cap-h: round(nearest, calc(var(--T) * .722), 1px);
+    --x-h: round(nearest, calc(var(--T) * .466 + .5px), 1px);   /* the row whose centre is nearest the x-height */
+  }
 }
-.entry-shot {
-  grid-row: 4;
-  margin-top: 1.25rem;
+.work + .work { margin-top: 1.625rem; }
+.work-for {
+  margin-bottom: .25rem;
+  font: 600 var(--small)/1.4 var(--sans);
+  text-wrap: balance;
 }
-.entry-shot img {
-  width: 100%;
-  max-width: var(--screen-w-small);
-  padding: clamp(.375rem, .8vw, .625rem);   /* the same white mat as the case-study screens */
+/* The whole strip is the link, at least one touch target tall. Its ring is
+   drawn inside it, around the three lines. */
+.work-title {
+  margin: -4px -6px;
+  overflow: hidden;   /* for browsers without clip */
+  overflow: clip;
+  font: 400 var(--T)/var(--TP) var(--serif);
 }
-/* a detail of a document opens the whole document in its case study */
-.entry-shot a {
+.work-title a {
   display: block;
-  max-width: var(--screen-w-small);
+  padding: max(4px, calc(var(--target) - var(--TP) - 4px)) 6px 4px;
+  text-decoration-line: none;
 }
-.entry-shot figcaption { margin-top: .5rem; }
+.work-title a:hover {
+  text-decoration-line: underline;
+  text-underline-offset: .14em;
+}
+.work-title a:focus-visible { outline-offset: -3px; }
+/* The lines. An empty box that sits on the first baseline, as wide as the
+   column and taking no room in it, carries them: its top edge is the top
+   line, and the pattern repeats under it at the pitch of the text, cut off
+   where the title ends. The browser puts the box on the baseline, so the
+   lines are under the letters wherever it puts the letters. The baseline is
+   the row under their feet; the top line is the row above the capitals. */
+.work-title a::before {
+  --rule: linear-gradient(to bottom, var(--feint) 0 1px, transparent 1px);
+  --dash: repeating-linear-gradient(to right, var(--feint) 0 .22em, transparent .22em .36em);
+  --mid: calc(var(--cap-h) + 1px - var(--x-h));
+  content: "";
+  display: inline-block;
+  vertical-align: baseline;
+  width: 100%;
+  height: calc(6 * var(--TP));
+  margin-right: -100%;
+  margin-bottom: calc(var(--cap-h) + 1px - 6 * var(--TP));
+  background:
+    var(--dash) 0 var(--mid) / 100% 1px no-repeat,
+    var(--dash) 0 calc(var(--mid) + var(--TP)) / 100% 1px no-repeat,
+    var(--dash) 0 calc(var(--mid) + 2 * var(--TP)) / 100% 1px no-repeat,
+    var(--dash) 0 calc(var(--mid) + 3 * var(--TP)) / 100% 1px no-repeat,
+    var(--dash) 0 calc(var(--mid) + 4 * var(--TP)) / 100% 1px no-repeat,
+    var(--dash) 0 calc(var(--mid) + 5 * var(--TP)) / 100% 1px no-repeat,
+    var(--rule) 0 0 / 100% var(--TP),
+    var(--rule) 0 calc(var(--cap-h) + 1px) / 100% var(--TP);
+}
+.work-line {
+  max-width: 36em;   /* three lines for the longest of the four */
+  margin-top: .125rem;
+}
+/* the lesson's own link reads as the next line of the paragraph; its touch
+   target reaches over the lines around it */
+.work-more { margin-block: calc((1.6em - var(--target)) / 2); }
+/* The picture: a screen laid on the paper, cut to 16:9 from the top of the
+   document, with a narrow white mat drawn over its edge. An empty box as
+   tall as the title's capitals stands on its first line, so in a row the
+   two share a baseline and the picture's top edge is the title's top line. */
+.work-shot {
+  position: relative;
+  display: block;
+  width: 10rem;
+  margin-top: .625rem;
+  overflow: hidden;
+  line-height: 0;
+}
+.work-shot::before {
+  content: "";
+  display: inline-block;
+  height: calc(var(--cap-h) + 1px);
+}
+.work-shot img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: calc(-1px - var(--cap-h));
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.work-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: .25rem solid var(--screen);
+  pointer-events: none;
+}
+/* the journey map: its two steps without the column of row labels */
+.shot-york img {
+  transform: scale(1.33);
+  transform-origin: 100% 0;
+}
 
-/* 5.3 About */
+/* 5.3 How I work: four statements, each with the evidence from her own work
+   and a link to it. The work it comes from stands under the statement on
+   phones and in the margin, on the statement's baseline, from 55em. */
+.way {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--cols);
+  margin-top: var(--s3);
+}
+h2 + .way { margin-top: var(--s2); }
+.way-source { margin-top: .2rem; }
+.way-evidence { margin-top: .6rem; }
+.way-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s2);
+  margin-top: .25rem;
+}
+
+/* 5.4 About */
 .about-story { grid-row: 2; margin-top: var(--s1); }
 .about-story > p + p { margin-top: 1rem; }
 .about-story > p:last-child { margin-top: .5rem; }
-.portrait {
-  grid-row: 3;
-  width: min(100%, 17rem);
-  margin-top: var(--s2);
-}
-.portrait img { border-radius: 2px; }
 .about-facts {
-  grid-row: 4;
+  grid-row: 3;
   margin-top: var(--s3);
 }
 /* Group headings in the margin are serif, like every other heading, so they
@@ -1055,19 +1104,17 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 7. Media queries ========================================================== */
 
-/* up to 22.4375em (359px): one step smaller so the specimen keeps a readable line */
+/* up to 22.4375em (359px): the titles one step smaller */
 @media (max-width: 22.4375em) {
   :root {
-    --S-max: 1.625rem;
-    --h1: 1.375rem;
+    --h1: 1.3125rem;
     --h1-case: 1.75rem;
-    --cap: 1.0625rem;
   }
-  .pen-note { font-size: 1rem; }
 }
 
 /* 37.5em (600px): bigger steps, still one column. The four links leave the
-   menu, and the York walkthrough becomes tabs. */
+   menu, the homepage's pictures take the right edge, and the York
+   walkthrough becomes tabs. */
 @media (min-width: 37.5em) {
   :root {
     --gl: 1.5rem;
@@ -1075,13 +1122,13 @@ a:hover { text-decoration-thickness: 2px; }
     --axis-gap: 1.5rem;
     --body: 1.125rem;
     --intro: 1.3125rem;
-    --h1: 1.75rem;
+    --h1: 1.5rem;
     --h1-case: 2.25rem;
     --h2: 1.875rem;
     --h3: 1.4375rem;
-    --S-max: 2.25rem;
-    --cap: 1.3125rem;
     --section: var(--s6);
+    --pic-w: 10rem;
+    --pic-gap: 1.5rem;
   }
   .nav-wide {
     grid-column: menu;
@@ -1094,8 +1141,38 @@ a:hover { text-decoration-thickness: 2px; }
   }
   .nav-wide a { justify-content: center; padding-inline: .4rem; }
   .menu { display: none; }
-  .hero-grid { padding-top: 1rem; }
-  .rw-after { text-wrap: balance; }
+
+  /* home: the photo and the pictures of the work share the column at the
+     right edge; the intro and the rows' text keep clear of it. Rows: label,
+     title, line, the lesson's own link; the picture beside the last three. */
+  .opening { padding-top: 1.25rem; }
+  .opening-intro {
+    max-width: min(var(--measure-lead), calc(100% - var(--pic-w) - var(--pic-gap)));
+    font-size: var(--intro);
+    text-wrap: balance;
+  }
+  .portrait {
+    width: var(--pic-w);
+    margin-bottom: 0;
+    margin-left: var(--pic-gap);
+  }
+  .work {
+    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start text-start] minmax(0, 1fr) [text-end] var(--pic-gap) [shot-start] var(--pic-w) [shot-end main-end];
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  .work-for { grid-column: text; grid-row: 1; }
+  .work-title { grid-column: text; grid-row: 2; align-self: baseline; }
+  .work-line { grid-column: text; grid-row: 3; }
+  .work-more { grid-column: text; grid-row: 4; }
+  .work + .work { margin-top: 1.75rem; }
+  .work-shot {
+    grid-column: shot;
+    grid-row: 2 / -1;
+    align-self: baseline;
+    width: auto;
+    margin-top: 0;
+  }
+
   .prompts { grid-template-columns: 1fr 1fr; }
   .stages > li {
     grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start num-start] 2rem [num-end text-start name-start] 8.5rem [name-end] var(--s1) [desc-start] minmax(0, 1fr) [desc-end text-end main-end];
@@ -1137,13 +1214,13 @@ a:hover { text-decoration-thickness: 2px; }
     --margin-w: 12.75rem;
     --gap-l: 1.0625rem;
     --axis-gap: 2.25rem;
-    --S-max: 3.25rem;
-    --cap: 1.125rem;
-    --h1: 1.875rem;
+    --h1: 1.75rem;
     --h1-case: 2.5rem;
     --h2: 2rem;
     --h3: 1.5rem;
     --num: 1.5rem;
+    --pic-w: 10.5rem;
+    --pic-gap: 1.75rem;
   }
 
   /* header */
@@ -1161,93 +1238,40 @@ a:hover { text-decoration-thickness: 2px; }
   }
 
   /* margin placement, shared */
-  .facts, .about-facts, .handoff-notes {
+  .facts, .works-title, .work-for, .way-source, .about-facts, .handoff-notes {
     grid-column: margin;
     text-align: right;
   }
 
-  /* home: hero */
-  .hero-grid {
-    --main: calc(min(100cqi - var(--gl) - var(--gr), var(--maxw)) - var(--margin-w) - var(--axis-gap));
-    /* 16.4: "Engage with the course resources." is 15.78em wide in Schola,
-       plus 4% slack, so it stays on one line beside its margin note.
-       Recompute if that sentence changes. The rem floor keeps the specimen
-       and its pitch growing with a larger default font size. */
-    --S: clamp(1.75rem, calc(var(--main) / 16.4), var(--S-max));
-    padding-top: 2.5rem;
-  }
-  /* rows: title, struck line (note beside it), explanation, rewrite */
-  .hero-grid::before { grid-row: 1 / 5; }
-  .rewrite { grid-row: 2 / 5; }
-  .rw-before { margin-top: 0; }
-  /* Until 82em the explanation wraps. Its two lines sit half a pitch apart at
-     the foot of two ruled rows, the last on the rule above the rewrite, so
-     they read as one note introducing it; a blank rule separates them from
-     the struck line. (Half-pitch lines: shift by k(S - 1em) minus P/4.) */
-  .rw-caption {
-    grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: calc(2 * var(--P));
-    line-height: calc(var(--P) / 2);
-    top: calc(var(--k) * (var(--S) - 1em) - var(--P) / 4);
-  }
-  .rw-after { grid-row: 3; }
-  /* two short lines in the margin; the last one sits on the struck line's
-     rule: its baseline is 1.5 lines plus k down from the top of the note */
-  .pen-note {
-    --lh: 1.3;
-    grid-column: margin;
+  /* home: the heading of the four rows stands in the margin, in the space
+     above them; each row's label stands on its title's baseline */
+  .opening { padding-top: 1.5rem; }
+  .works-section { padding-top: .5rem; }
+  .works { margin-top: 0; }
+  .work { grid-template-rows: auto auto auto 1fr; }
+  .work-for {
     grid-row: 1;
-    align-self: start;
-    text-align: right;
-    top: 0;
-    line-height: var(--lh);
-    margin-top: calc(var(--base) - 1.5 * var(--lh) * 1em - var(--k) * 1em);
+    align-self: baseline;
+    margin-bottom: 0;
   }
-  .pen-line { display: block; }
-  .hero-intro { grid-row: 5; }
+  .work-title { grid-row: 1; }
+  .work-line { grid-row: 2; }
+  .work-more { grid-row: 3; }
+  .work-shot { grid-row: 1 / -1; }
 
-  /* home: case studies */
-  .entry { grid-template-rows: auto auto auto 1fr; }
-  .entry-title { align-self: baseline; }
-  .entry .facts {
-    grid-row: 1 / 3;
+  /* home: how I work, the source beside the statement */
+  .way > h3 { grid-row: 1; align-self: baseline; }
+  .way-source {
+    grid-row: 1 / span 2;
     align-self: baseline;
     margin-top: 0;
   }
-  .entry-body { grid-row: 2; margin-top: .75rem; }
-  /* the screenshot's caption in the margin beside it, as on the case study */
-  .entry-shot {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    align-self: start;
-    display: grid;
-    grid-template-columns: var(--cols);
-  }
-  .entry-shot figcaption {
-    grid-column: margin;
-    grid-row: 1;
-    align-self: start;
-    margin-top: -.2rem;
-    text-align: right;
-  }
-  .entry-aside { grid-row: 4; }
+  .way-evidence { grid-row: 2; }
+  .way-links { grid-row: 3; }
 
   /* home: about */
-  .about-grid {
-    grid-template-columns: [margin-start] var(--margin-w) [margin-end] var(--axis-gap) [main-start] minmax(0, 1fr) [photo-start] auto [main-end];
-    grid-template-rows: auto auto 1fr;
-  }
+  .about-grid { grid-template-rows: auto auto 1fr; }
   .about-grid > h2 { grid-row: 1; align-self: baseline; }
-  .about-story { grid-column: main-start / photo-start; }
-  .portrait {
-    grid-row: 2 / 4;
-    grid-column: photo-start / main-end;
-    width: clamp(12rem, 20vw, 17rem);
-    margin: .4rem 0 0 2.5rem;
-  }
   .about-facts {
     grid-row: 1 / 4;
     align-self: baseline;
@@ -1383,22 +1407,11 @@ a:hover { text-decoration-thickness: 2px; }
     --margin-w: 13.5rem;
     --gap-l: 1.25rem;
     --axis-gap: 3rem;
-    --S-max: 3.75rem;
-    --cap: 1.25rem;
-    --h1: 2.125rem;
+    --h1: 1.875rem;
     --h1-case: 2.75rem;
     --section: var(--s7);
-  }
-}
-
-/* 82em (1312px): the explanation fits on one line (it is 44.7em of its own
-   size wide), so it takes one ruled row, on its rule like the writing. */
-@media (min-width: 82em) {
-  .rw-caption {
-    display: block;
-    min-height: 0;
-    line-height: var(--P);
-    top: calc(var(--k) * (var(--S) - 1em));
+    --pic-w: 11.5rem;
+    --pic-gap: 2rem;
   }
 }
 
@@ -1407,8 +1420,10 @@ a:hover { text-decoration-thickness: 2px; }
     --gl: 3rem;
     --gr: 3rem;
     --margin-w: 16.5rem;
-    --h1: 2.25rem;
+    --h1: 2rem;
     --h1-case: 3rem;
+    --pic-w: 12.5rem;
+    --pic-gap: 2.5rem;
   }
 }
 
@@ -1421,30 +1436,26 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 8. Motion, reduced motion, forced colours, print ==========================
 
-   The one orchestrated moment: the strike, the question in the margin, then
-   the rewrite writes itself in. The final state is the default; this only
-   adds the motion, and only when the visitor has not asked for less. */
-@media (prefers-reduced-motion: no-preference) {
-  .rw-strike {
-    animation:
-      strike .55s cubic-bezier(.65, 0, .35, 1) .35s both,
-      fade-struck .45s ease-out .8s both;
-  }
-  .pen-note { animation: appear .35s ease-out .85s both; }
+   The one orchestrated moment: on the homepage the four titles write
+   themselves onto their lines, one after another. The final state is the
+   default; this only adds the motion, on a screen, and only when the visitor
+   has not asked for less. The ink is an inline box, so a title of two lines
+   is written line by line. */
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-    .rw-ink {
+    .work-title .ink {
       background-image: linear-gradient(90deg, var(--ink) 0 94%, rgb(27 38 64 / 0));
       background-repeat: no-repeat;
       background-size: 106% 100%;
       -webkit-background-clip: text;
       background-clip: text;
-      animation: write 1.05s cubic-bezier(.45, .05, .55, .95) 1s both;
+      animation: write .7s cubic-bezier(.45, .05, .55, .95) .2s both;
     }
+    .work:nth-child(2) .ink { animation-delay: .6s; }
+    .work:nth-child(3) .ink { animation-delay: 1s; }
+    .work:nth-child(4) .ink { animation-delay: 1.4s; }
   }
 }
-@keyframes strike { from { background-size: 0% var(--t); } }
-@keyframes fade-struck { from { color: var(--ink); } }
-@keyframes appear { from { opacity: 0; } }
 @keyframes write {
   0% { color: transparent; background-size: 0% 100%; }
   99% { color: transparent; background-size: 106% 100%; }
@@ -1455,27 +1466,29 @@ a:hover { text-decoration-thickness: 2px; }
   html { scroll-behavior: auto; }
 }
 
-/* Windows high contrast: backgrounds are dropped, so use native marks. */
+/* Windows high contrast: backgrounds are dropped, so use native marks. The
+   handwriting lines go with them and the titles stay, as links; the mat
+   over a picture's edge would be drawn as a heavy frame, so it goes too. */
 @media (forced-colors: active) {
-  .rw-strike { background: none; text-decoration: line-through; }
-  .rw-ink { background: none; }
+  .work-title .ink { background: none; animation: none; }
+  .work-shot::after { display: none; }
   .pen-mark { background-color: Mark; color: MarkText; }
   .demo-tabs button { border-bottom-color: Canvas; }
   .demo-tabs [aria-selected="true"] { border-bottom-color: Highlight; }
 }
 
 /* Paper: every step, sample and note prints; the controls that only work on
-   a screen do not, and the red strike prints even without backgrounds. */
+   a screen do not, and the handwriting lines print even without backgrounds. */
 @media print {
   :root { --section: var(--s4); }
   .skip-link, .menu, .nav-wide, .back, .demo-tabs, .demo-panel .ui-button, .doc-links, .transcript:not([open]), .footer-base p:last-child { display: none !important; }
-  .rw-strike, .ui-button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .work-title a::before, .ui-button { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .course-demo .demo-panel[hidden] { display: grid !important; }
   .course-demo .demo-panel + .demo-panel { border-top: 1px solid var(--screen-edge); }
   h2, h3, h4, summary { break-after: avoid; }
   /* margin text printed under a heading stays with the text that follows it */
   .facts, .step-note { break-after: avoid; }
-  figure, .entry, .facts, .step-title, .prompts, .seq > li, .plan > li, .rows > div, .replies > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
+  figure, .work, .way, .facts, .step-title, .prompts, .seq > li, .plan > li, .rows > div, .replies > div, .demo-panel, .resource-example, .handoff-notes, .sample-body, .site-footer { break-inside: avoid; }
   .footer-base { padding-top: var(--s2); }
   /* The work's own link prints its address under it: the link's own when it
      leaves the site, the one in data-address for a file on the site. A
