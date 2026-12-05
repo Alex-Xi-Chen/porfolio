@@ -3,8 +3,8 @@
 
    One axis, the printed margin rule: margin text sits flush right against it,
    the writing starts flush left from it. One ruled element, on the homepage:
-   the feint line each of its four titles is written on. Colour comes with
-   Sandy's photo and the pictures of her work.
+   the feint rule under each of its four titles. Colour comes with Sandy's
+   photo and the pictures of her work.
 
    Apart from her photo, every picture is of real work: a document or a
    screen, laid on the paper as a white screen. A case study opens with what
@@ -32,8 +32,8 @@
    same baseline in any of them, and one formula finds it inside a line box:
    baseline = lineHeight / 2 + k * fontSize, with k = (0.92 - 0.26) / 2 =
    0.33. The homepage puts the top of the photo on the capitals of its title
-   with it (5.1). The ruled lines under the four titles take their place from
-   the text itself and need no formula (5.2). */
+   with it (5.1), and the rule under each of the four titles is set half an
+   em under its last baseline with it (5.2). */
 @font-face {
   font-family: "Schola Web";
   src: url("fonts/schola-web-regular.woff2") format("woff2");
@@ -561,10 +561,11 @@ a:hover { text-decoration-thickness: 2px; }
    title's capitals (0.722em in Schola). From 55em the label moves into the
    margin, on the title's baseline.
 
-   The titles are written on ruled paper: one feint line under each line of
-   text, in the row under the letters' feet, and the descenders hang through
-   it. The pitch and the cap height are whole pixels, so every line of a
-   wrapped title has its rule where the first line has it. */
+   Under each title, one feint rule as wide as the column: half an em under
+   the baseline of its last line, so the descenders clear it, and nearer the
+   title than the line about it, so it belongs to the title. The pitch and
+   the cap height are whole pixels, so the picture's top edge falls on a
+   row of pixels. */
 .works, .work {
   grid-column: 1 / -1;
   display: grid;
@@ -601,26 +602,18 @@ a:hover { text-decoration-thickness: 2px; }
   padding: max(4px, calc(var(--target) - var(--TP) - 4px)) 6px 4px;
   text-decoration-line: none;
 }
-/* never underlined, so no second line runs beside the rule: on hover and
+/* never underlined, so no second line runs near the rule: on hover and
    focus the rule under the title darkens instead */
 .work-title a:is(:hover, :focus-visible) { --rule-colour: var(--ink); }
 .work-title a:focus-visible { outline-offset: -3px; }
-/* The lines. An empty box that hangs from the first baseline, as wide as
-   the column and taking no room in it, carries them: its top row is the line
-   under the first line of text, and the line repeats under it at the pitch
-   of the text, cut off where the title ends. The browser puts the box on the
-   baseline, so each line is under the letters wherever it puts the letters.
-   The box is eight lines tall: the longest title takes seven on a small
-   phone with the text at twice its size. */
-.work-title a::before {
+/* The rule: a border, so it prints and stays in forced colours. A line box
+   ends TP/2 - k*em under its baseline (1. Tokens), so this margin puts the
+   rule's top edge half an em under the last baseline. */
+.work-title a::after {
   content: "";
-  display: inline-block;
-  vertical-align: baseline;
-  width: 100%;
-  height: calc(8 * var(--TP));
-  margin-right: -100%;
-  margin-bottom: calc(-8 * var(--TP));
-  background: linear-gradient(to bottom, var(--rule-colour, var(--feint)) 0 1px, transparent 1px) 0 0 / 100% var(--TP);
+  display: block;
+  margin-top: calc(.5em - var(--TP) / 2 + .33em);
+  border-top: 1px solid var(--rule-colour, var(--feint));
 }
 .work-line {
   max-width: 36em;   /* from 80em: two lines for three of the four, four for the longest */
@@ -1270,21 +1263,18 @@ h2 + .way { margin-top: var(--s2); }
 }
 
 /* Windows high contrast: backgrounds are dropped, so use native marks. The
-   lines under the four titles go with them and the titles stay, as links;
-   the mat over a picture's edge would be drawn as a heavy frame, so it goes
-   too. */
+   titles stay, as links, with their rules in the system's colours; the mat
+   over a picture's edge would be drawn as a heavy frame, so it goes. */
 @media (forced-colors: active) {
   .work-title .ink { background: none; animation: none; }
   .work-shot::after { display: none; }
 }
 
 /* Paper: every step and every screen prints; the controls that only work on
-   a screen do not, and the lines under the four titles print even without
-   backgrounds. */
+   a screen do not. */
 @media print {
   :root { --section: var(--s4); }
   .skip-link, .menu, .nav-wide, .back, .doc-links, .transcript:not([open]), .footer-base p:last-child { display: none !important; }
-  .work-title a::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   h2, h3, h4, summary { break-after: avoid; }
   /* margin text printed under a heading stays with the text that follows it */
   .facts, .step-note { break-after: avoid; }
