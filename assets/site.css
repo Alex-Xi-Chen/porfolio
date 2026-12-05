@@ -3,8 +3,8 @@
 
    One axis, the printed margin rule: margin text sits flush right against it,
    the writing starts flush left from it. One ruled element, on the homepage:
-   the primary handwriting lines its four titles are written on. Colour
-   comes with Sandy's photo and the pictures of her work.
+   the feint line each of its four titles is written on. Colour comes with
+   Sandy's photo and the pictures of her work.
 
    Apart from her photo, every picture is of real work: a document or a
    screen, laid on the paper as a white screen. A case study opens with what
@@ -32,8 +32,8 @@
    same baseline in any of them, and one formula finds it inside a line box:
    baseline = lineHeight / 2 + k * fontSize, with k = (0.92 - 0.26) / 2 =
    0.33. The homepage puts the top of the photo on the capitals of its title
-   with it (5.1). The handwriting lines take their place from the text itself
-   and need no formula (5.2). */
+   with it (5.1). The ruled lines under the four titles take their place from
+   the text itself and need no formula (5.2). */
 @font-face {
   font-family: "Schola Web";
   src: url("fonts/schola-web-regular.woff2") format("woff2");
@@ -150,7 +150,7 @@
   --paper: #f5f7fa;          /* page ground */
   --ink: #1b2640;            /* text, links, focus rings: 14:1 on paper */
   --ink-soft: #4a5874;       /* margin text, captions, the things heard in the module plan's opening: 6.7:1 */
-  --feint: #b7cbe2;          /* printed feint rules: handwriting lines, the rule beside a transcript */
+  --feint: #b7cbe2;          /* printed feint rules: the lines under the four titles, the rule beside a transcript */
   --margin-rule: #e8a3a8;    /* printed margin rule */
   --screen: #fff;            /* ground of anything that is a screen */
   --screen-edge: rgb(27 38 64 / 26%);  /* edge of a screen laid on paper */
@@ -560,20 +560,20 @@ a:hover { text-decoration-thickness: 2px; }
 /* 5.2 What I've made: four rows, the one bold element of the page. Each row:
    for whom, the title, one line about it, a picture of it. Phones: one
    column, the label directly above its title. From 37.5em the picture stands
-   beside the text, its top edge on the title's top line. From 55em the label
-   moves into the margin, on the title's baseline, and so does the heading.
+   beside the text, its top edge level with the top of the title's capitals
+   (0.722em in Schola). From 55em the label moves into the margin, on the
+   title's baseline, and so does the heading.
 
-   The titles are written on primary handwriting lines: a solid baseline, a
-   dashed midline at the x-height and a solid top line at the cap height
-   (0.466em and 0.722em in Schola), one set under each line of text, then the
-   gap in which the descenders hang.
+   The titles are written on ruled paper: one feint line under each line of
+   text, in the row under the letters' feet, and the descenders hang through
+   it.
 
    --text is the width of the column a title is written in. The size follows
    it: large enough for the two long titles to stand on one line where the
    column allows (they are 16.7em wide), and otherwise for the longest half
-   of the longest title to (12.7em), between 1.5rem and 2.375rem. The pitch,
-   the cap height and the x-height are whole pixels, so every line of a
-   wrapped title has its rules where the first line has them. */
+   of the longest title to (12.7em), between 1.5rem and 2.375rem. The pitch
+   and the cap height are whole pixels, so every line of a wrapped title has
+   its rule where the first line has it. */
 .works-section {
   container-type: inline-size;
   padding-top: 1rem;
@@ -589,7 +589,6 @@ a:hover { text-decoration-thickness: 2px; }
   --T: 1.6875rem;
   --TP: calc(var(--T) * 1.3);
   --cap-h: calc(var(--T) * .722);
-  --x-h: calc(var(--T) * .466);
   margin-top: .5rem;
 }
 @supports (width: round(nearest, 1cqi, 1px)) {
@@ -597,7 +596,6 @@ a:hover { text-decoration-thickness: 2px; }
     --T: clamp(1.5rem, max(calc(var(--text) / 17.6), min(calc(var(--text) / 12.9), 1.875rem)), 2.375rem);
     --TP: round(nearest, calc(var(--T) * 1.3), 1px);
     --cap-h: round(nearest, calc(var(--T) * .722), 1px);
-    --x-h: round(nearest, calc(var(--T) * .466 + .5px), 1px);   /* the row whose centre is nearest the x-height */
   }
 }
 .work + .work { margin-top: 1.5rem; }
@@ -607,7 +605,7 @@ a:hover { text-decoration-thickness: 2px; }
   text-wrap: balance;
 }
 /* The whole strip is the link, at least one touch target tall. Its ring is
-   drawn inside it, around the three lines. */
+   drawn inside it, around the title and its lines. */
 .work-title {
   margin: -4px -6px;
   overflow: hidden;   /* for browsers without clip */
@@ -624,36 +622,22 @@ a:hover { text-decoration-thickness: 2px; }
   text-underline-offset: .14em;
 }
 .work-title a:focus-visible { outline-offset: -3px; }
-/* The lines. An empty box that sits on the first baseline, as wide as the
-   column and taking no room in it, carries them: its top edge is the top
-   line, and the pattern repeats under it at the pitch of the text, cut off
-   where the title ends. The browser puts the box on the baseline, so the
-   lines are under the letters wherever it puts the letters. The baseline is
-   the row under their feet; the top line is the row above the capitals. The
-   box is eight lines tall: the longest title takes seven on a small phone
-   with the text at twice its size. */
+/* The lines. An empty box that hangs from the first baseline, as wide as
+   the column and taking no room in it, carries them: its top row is the line
+   under the first line of text, and the line repeats under it at the pitch
+   of the text, cut off where the title ends. The browser puts the box on the
+   baseline, so each line is under the letters wherever it puts the letters.
+   The box is eight lines tall: the longest title takes seven on a small
+   phone with the text at twice its size. */
 .work-title a::before {
-  --rule: linear-gradient(to bottom, var(--feint) 0 1px, transparent 1px);
-  --dash: repeating-linear-gradient(to right, var(--feint) 0 .22em, transparent .22em .36em);
-  --mid: calc(var(--cap-h) + 1px - var(--x-h));
   content: "";
   display: inline-block;
   vertical-align: baseline;
   width: 100%;
   height: calc(8 * var(--TP));
   margin-right: -100%;
-  margin-bottom: calc(var(--cap-h) + 1px - 8 * var(--TP));
-  background:
-    var(--dash) 0 var(--mid) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + var(--TP)) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + 2 * var(--TP)) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + 3 * var(--TP)) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + 4 * var(--TP)) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + 5 * var(--TP)) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + 6 * var(--TP)) / 100% 1px no-repeat,
-    var(--dash) 0 calc(var(--mid) + 7 * var(--TP)) / 100% 1px no-repeat,
-    var(--rule) 0 0 / 100% var(--TP),
-    var(--rule) 0 calc(var(--cap-h) + 1px) / 100% var(--TP);
+  margin-bottom: calc(-8 * var(--TP));
+  background: linear-gradient(to bottom, var(--feint) 0 1px, transparent 1px) 0 0 / 100% var(--TP);
 }
 .work-line {
   max-width: 36em;   /* from 80em: two lines for three of the four, four for the longest */
@@ -665,8 +649,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* The picture: a screen laid on the paper, cut to 16:9 from the top of the
    document, with a narrow white mat drawn over its edge. An empty box as
    tall as the title's capitals stands on its first line, so in a row the
-   two share a baseline and the picture's top edge is drawn in the same row
-   of pixels as the title's top line. */
+   two share a baseline and the picture's top edge is drawn in the row of
+   pixels above the capitals. */
 .work-shot {
   position: relative;
   display: block;
@@ -679,7 +663,7 @@ a:hover { text-decoration-thickness: 2px; }
 .work-shot::before {
   content: "";
   display: inline-block;
-  height: var(--cap-h);   /* and the 1px edge above it is the top line's row */
+  height: var(--cap-h);   /* and the 1px edge above it is the row above the capitals */
 }
 .work-shot img {
   width: 100%;
@@ -1324,15 +1308,17 @@ h2 + .way { margin-top: var(--s2); }
 }
 
 /* Windows high contrast: backgrounds are dropped, so use native marks. The
-   handwriting lines go with them and the titles stay, as links; the mat
-   over a picture's edge would be drawn as a heavy frame, so it goes too. */
+   lines under the four titles go with them and the titles stay, as links;
+   the mat over a picture's edge would be drawn as a heavy frame, so it goes
+   too. */
 @media (forced-colors: active) {
   .work-title .ink { background: none; animation: none; }
   .work-shot::after { display: none; }
 }
 
 /* Paper: every step and every screen prints; the controls that only work on
-   a screen do not, and the handwriting lines print even without backgrounds. */
+   a screen do not, and the lines under the four titles print even without
+   backgrounds. */
 @media print {
   :root { --section: var(--s4); }
   .skip-link, .menu, .nav-wide, .back, .doc-links, .transcript:not([open]), .footer-base p:last-child { display: none !important; }
